@@ -1,12 +1,44 @@
-package com.company;
+package com.airport.app.model;
 
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
+import java.util.concurrent.atomic.AtomicInteger;
 
+/** A customer. Holds money and purchased tickets; login details live in Account, not here. */
 public class Passenger {
-    String name;
-    int ID;
-    float balance;
-    List<Ticket> ticketsOwned;
+    private static final AtomicInteger NEXT_ID = new AtomicInteger(1); // auto-ID source
 
+    private final int id;
+    private final String name;
+    private BigDecimal balance = BigDecimal.ZERO;
+    private final List<Ticket> tickets = new ArrayList<>();
 
+    public Passenger(String name) {
+        this.id = NEXT_ID.getAndIncrement();
+        this.name = name;
+    }
+
+    public int getId()            { return id; }
+    public String getName()       { return name; }
+    public BigDecimal getBalance() { return balance; }
+
+    /** Read-only view so outside code must go through addTicket(). */
+    public List<Ticket> getTickets() { return Collections.unmodifiableList(tickets); }
+
+    public void deposit(BigDecimal amount) {
+        if (amount.signum() <= 0) throw new IllegalArgumentException("Deposit must be positive");
+        balance = balance.add(amount);
+    }
+
+    /** Deducts the amount, or throws and leaves the balance untouched. */
+    public void charge(BigDecimal amount) {
+        if (balance.compareTo(amount) < 0) {
+            throw new InsufficientFundsException(amount, balance);
+        }
+        balance = balance.subtract(amount);
+    }
+
+    public void addTicket(Ticket ticket) { tickets.add(ticket); }
 }
