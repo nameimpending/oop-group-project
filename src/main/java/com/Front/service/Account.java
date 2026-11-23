@@ -1,6 +1,6 @@
-package com.airport.app.service;
+package com.airport.Front.service;
 
-import com.airport.app.model.Passenger; // Passenger lives in model, so it needs an import here
+import com.airport.Front.model.Passenger; // Passenger lives in model, so it needs an import here
 
 /**
  * Login credentials for one Passenger. Name and ID are read from the Passenger
