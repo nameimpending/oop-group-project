@@ -1,4 +1,20 @@
-package com.company;
+package com.airport.app.model;
 
-public class Ticket {
+import com.airport.backend.Flight;
+import com.airport.backend.Seat;
+import java.math.BigDecimal;
+import java.util.UUID;
+
+/**
+ * Proof of a completed purchase. Stores the owner's ID rather than the Passenger
+ * object, which avoids a Passenger <-> Ticket reference loop (toString/equals recursion).
+ */
+public record Ticket(String confirmationCode, Flight flight, Seat seat,
+                     BigDecimal pricePaid, int ownerId) {
+
+    /** Factory so every ticket gets a unique confirmation code. */
+    public static Ticket issue(Flight flight, Seat seat, BigDecimal price, Passenger owner) {
+        String code = UUID.randomUUID().toString().substring(0, 8).toUpperCase();
+        return new Ticket(code, flight, seat, price, owner.getId());
+    }
 }
