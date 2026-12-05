@@ -1,6 +1,7 @@
 package com.Backend;
 
 import java.time.LocalDateTime;
+import java.util.Objects;
 
 public class Flight {
     Airplane plane;
@@ -11,6 +12,11 @@ public class Flight {
     Terminal departureTerminal;
     Terminal arrivalTerminal;
     int flightNumber;
+
+    enum FlightStatus {
+        SCHEDULED, DELAYED, BOARDING, DEPARTED, CANCELLED
+    }
+    FlightStatus status;
 
     public void setPlane(Airplane plane) {
         this.plane = plane;
@@ -44,88 +50,77 @@ public class Flight {
         this.flightNumber = flightNumber;
     }
 
-    interface Builder {
-        void buildPlane();
-        void buildArrivalLocation();
-        void buildDepartureLocation();
-        void buildDepartureTime();
-        void buildArrivalTime();
-        void buildArrivalTerminal();
-        void buildDepartureTerminal();
-        void buildFlightNumber();
-        Flight getResult();
-    }
+    public static class Builder {
+        private Airplane plane;
+        private Location departureLocation;
+        private Location arrivalLocation;
+        private LocalDateTime departureTime;
+        private LocalDateTime arrivalTime;
+        private Terminal departureTerminal;
+        private Terminal arrivalTerminal;
+        private int flightNumber;
 
-    class FlightBuilder implements Builder {
-        Airplane plane;
-        Location arrivalLocation;
-        Location departureLocation;
-        LocalDateTime departureTime;
-        LocalDateTime arrivalTime;
-        Terminal departureTerminal;
-        Terminal arrivalTerminal;
-        int flightNumber;
 
-        private Flight flight = new Flight();
-
-        @Override
-        public void buildPlane() {
-            flight.setPlane(plane);
+        public Builder plane(Airplane plane) {
+            this.plane = plane;
+            return this;
         }
 
-        @Override
-        public void buildArrivalLocation() {
-            flight.setArrivalLocation(arrivalLocation);
+        public Builder route(Location departure, Location arrival) {
+            this.departureLocation = departure;
+            this.arrivalLocation = arrival;
+            return this;
         }
 
-        @Override
-        public void buildDepartureLocation() {
-            flight.setDepartureLocation(departureLocation);
+        public Builder times(LocalDateTime departure, LocalDateTime arrival) {
+            this.departureTime = departure;
+            this.arrivalTime = arrival;
+            return this;
         }
 
-        @Override
-        public void buildDepartureTime() {
-            flight.setDepartureTime(departureTime);
+        public Builder terminals(Terminal departure, Terminal arrival) {
+            this.departureTerminal = departure;
+            this.arrivalTerminal = arrival;
+            return this;
         }
 
-        @Override
-        public void buildArrivalTime() {
-            flight.setArrivalTime(arrivalTime);
+        public Builder flightNumber(int flightNumber) {
+            this.flightNumber = flightNumber;
+            return this;
         }
 
-        @Override
-        public void buildArrivalTerminal() {
-            flight.setArrivalTerminal(arrivalTerminal);
-        }
+        public Flight build() {
+            Objects.requireNonNull(plane, "plane");
+            Objects.requireNonNull(departureLocation, "departureLocation");
+            Objects.requireNonNull(arrivalLocation, "arrivalLocation");
+            Objects.requireNonNull(departureTime, "departureTime");
+            Objects.requireNonNull(arrivalTime, "arrivalTime");
 
-        @Override
-        public void buildDepartureTerminal() {
-            flight.setDepartureTerminal(departureTerminal);
-        }
+            if (!arrivalTime.isAfter(departureTime)) {
+                throw new IllegalArgumentException("Arrival must be after departure");
+            }
 
-        @Override
-        public void buildFlightNumber() {
-            flight.setFlightNumber(flightNumber); //TODO: Set this dynamically
-        }
-
-        @Override
-        public Flight getResult() {
+            Flight flight = new Flight();
+            flight.plane = plane;
+            flight.departureLocation = departureLocation;
+            flight.arrivalLocation = arrivalLocation;
+            flight.departureTime = departureTime;
+            flight.arrivalTime = arrivalTime;
+            flight.departureTerminal = departureTerminal;
+            flight.arrivalTerminal = arrivalTerminal;
+            flight.flightNumber = flightNumber;
+            flight.status = FlightStatus.SCHEDULED;
             return flight;
         }
     }
-    class FlightDirector {
-        public void construct(Builder builder) {
-            builder.buildPlane();
-            builder.buildArrivalLocation();
-            builder.buildArrivalTerminal();
-            builder.buildArrivalTime();
-            builder.buildDepartureLocation();
-            builder.buildDepartureTerminal();
-            builder.buildDepartureTime();
-            builder.buildFlightNumber();
 
-        }
 
+    void setStatus(FlightStatus newStatus) {
+        status = newStatus;
+    }
+
+    void cancelFlight() {
+        //TODO: Implement this
     }
 
 }
