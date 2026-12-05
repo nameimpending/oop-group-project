@@ -1,7 +1,7 @@
-package com.airport.app.model;
+package com.Front.model;
 
-import com.airport.backend.Flight;
-import com.airport.backend.Seat;
+import com.backend.Flight;
+import com.backend.Seat;
 import java.math.BigDecimal;
 import java.util.UUID;
 
