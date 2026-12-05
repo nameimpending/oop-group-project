@@ -1,4 +1,4 @@
-package com.airport.Front.service;
+package com.Front.service;
 
 import java.util.HashMap;
 import java.util.Locale;
@@ -6,8 +6,8 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.regex.Pattern;
 
-import com.airport.Front.service.Account;
-import com.airport.Front.model.Passenger;
+import com.Front.service.Account;
+import com.Front.model.Passenger;
 
 /** Registration and login. Storage is a Map for now; swap it for a file/DB without touching callers. */
 public class AccountManager {

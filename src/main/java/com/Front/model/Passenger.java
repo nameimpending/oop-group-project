@@ -1,4 +1,4 @@
-package com.airport.app.model;
+package com.Front.model;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
