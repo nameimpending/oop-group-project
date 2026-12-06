@@ -16,6 +16,6 @@ public record Account(String username, String passwordHash, Passenger passenger)
     /** Overridden so the hash never ends up in logs or debug output. */
     @Override
     public String toString() {
-        return "Account[" + username + ", passengerId=" + passenger.getId() + "]";
+        return "Account[" + username + ", passengerId=" + passenger.getCustomerId() + "]";
     }
 }
