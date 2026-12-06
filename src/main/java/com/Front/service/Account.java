@@ -1,6 +1,6 @@
 package com.Front.service;
 
-import com.Front.model.Passenger45; // Passenger lives in model, so it needs an import here
+import com.Front.model.Passenger; // Passenger lives in model, so it needs an import here
 
 /**
  * Login credentials for one Passenger. Name and ID are read from the Passenger
@@ -16,6 +16,6 @@ public record Account(String username, String passwordHash, Passenger passenger)
     /** Overridden so the hash never ends up in logs or debug output. */
     @Override
     public String toString() {
-        return "Account[" + username + ", passengerId=" + passenger.getId() + "]";
+        return "Account[" + username + ", passengerId=" + passenger.getCustomerId() + "]";
     }
 }
