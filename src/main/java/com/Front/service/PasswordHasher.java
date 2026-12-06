@@ -1,4 +1,4 @@
-package com.airport.Front.service;
+package com.Front.service;
 
 import java.security.GeneralSecurityException;
 import java.security.MessageDigest;
@@ -37,7 +37,7 @@ public final class PasswordHasher {
             return SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256")
                                    .generateSecret(spec).getEncoded();
         } catch (GeneralSecurityException e) {
-            throw new IllegalStateException("Password hashing unavailable", e);
+            throw new ServiceExceptions.PasswordHashingException(e);
         }
     }
 

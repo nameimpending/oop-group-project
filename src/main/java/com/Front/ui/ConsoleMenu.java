@@ -1,14 +1,19 @@
 package com.Front.ui;
 
-import com.Backend.Flight;
-import com.Backend.Airplane.Seat;
-import com.Front.model.ModelExceptions;
-import com.Front.model.Passenger;
-import com.Front.model.Ticket;
-import com.Front.service.*;
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.function.Function;
+
+import com.Backend.Airplane.Seat;
+import com.Backend.Flight;
+import com.Front.model.ModelExceptions;
+import com.Front.model.Passenger;
+import com.Front.model.Ticket;
+import com.Front.service.AccountManager;
+import com.Front.service.AirportGateway;
+import com.Front.service.BookingService;
+import com.Front.service.CheckInService;
+import com.Front.service.ServiceExceptions;
 
 public class ConsoleMenu {
     private enum Visible { ALWAYS, LOGGED_OUT, LOGGED_IN }
@@ -22,14 +27,15 @@ public class ConsoleMenu {
     private final InputReader in;
     private boolean running = true;
 
-    // The whole menu. Add a feature by adding one line here and one method below.
-    
+   
+    private final List<Item> items; // filled in by the constructor, once every field is assigned
 
     public ConsoleMenu(AccountManager accounts, BookingService booking, CheckInService checkIn,
                        AirportGateway gateway, Session session, InputReader in) {
         this.accounts = accounts; this.booking = booking; this.checkIn = checkIn;
         this.gateway = gateway;   this.session = session; this.in = in;
-
+        
+         // The whole menu. Add a feature by adding one line here and one method below.
         this.items = List.of(
             new Item("Register",        Visible.LOGGED_OUT, this::register),
             new Item("Log in",          Visible.LOGGED_OUT, this::login),
