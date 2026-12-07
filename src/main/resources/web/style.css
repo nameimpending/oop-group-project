@@ -1,0 +1,44 @@
+/* style.css: the whole look lives in this file. Change the tokens in :root to restyle everything. */
+:root {
+  --bg: #ffffff; --text: #000000; --muted: #555555; --line: #d9d4e0;
+  --red: #c8102e; --on-red: #ffffff; --purple: #5b2a86; --on-purple: #ffffff;
+  color-scheme: light;
+  font-family: "Times New Roman", Times, serif;
+}
+
+/* ---- base and layout ---- */
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font-size: 19px; line-height: 1.55; }
+input, select, button { font: inherit; color: inherit; }
+a { color: var(--purple); }
+h1 { font-size: 1.9rem; margin: 0 0 1rem; color: var(--purple); }
+.wrap { max-width: 46rem; margin: 0 auto; padding: 0 1.1rem; }
+main { padding-top: 1.5rem; padding-bottom: 3rem; min-height: 70vh; }
+
+/* ---- header ---- */
+header { border-bottom: 2px solid var(--red); }
+header .wrap { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 1.5rem; padding-top: 1rem; padding-bottom: .7rem; }
+.brand { font-size: 2.6rem; line-height: 1.1; font-weight: bold; color: var(--purple); text-decoration: none; }
+nav { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; }
+nav a { text-decoration: none; padding-bottom: 2px; }
+nav a[aria-current="page"] { border-bottom: 2px solid var(--red); }
+
+/* ---- components ---- */
+.box { border: 1px solid var(--line); padding: .9rem 1rem; margin: 0 0 .8rem; }
+.row { display: flex; flex-wrap: wrap; gap: .8rem; align-items: flex-end; }
+.split { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+label { display: flex; flex-direction: column; gap: .2rem; font-size: .95rem; color: var(--muted); }
+input { padding: .4rem .5rem; border: 1px solid var(--line); background: var(--bg); min-width: 10rem; }
+.btn { background: var(--red); color: var(--on-red); border: 0; padding: .45rem 1rem; cursor: pointer; }
+.btn.alt { background: transparent; color: var(--purple); border: 1px solid var(--purple); }
+a.btn { display: inline-block; text-decoration: none; }
+.muted { color: var(--muted); }
+.msg { padding: .5rem .8rem; margin: 0 0 1rem; border-left: 4px solid; }
+.msg.err { border-color: var(--red); color: var(--red); }
+.msg.ok { border-color: var(--purple); color: var(--purple); }
+:is(.btn, .seat, a, input):focus-visible { outline: 2px solid var(--purple); outline-offset: 2px; }
+
+/* ---- seat picker ---- */
+.seats { display: flex; flex-wrap: wrap; gap: .4rem; margin: .8rem 0; }
+.seat { min-width: 3.2rem; height: 2.2rem; border: 1px solid var(--purple); background: var(--bg); color: var(--purple); cursor: pointer; }
+.seat.sel { background: var(--purple); color: var(--on-purple); }
