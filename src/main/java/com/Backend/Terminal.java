@@ -1,18 +1,18 @@
 package com.Backend;
 
+import java.util.ArrayList;
 import java.util.List;
-import com.Front.model.Passenger;
 
 public class Terminal {
     int terminalID;
-    List<Gate> gates;
+    List<Gate> gates = new ArrayList<>();
 
-    private class Gate {
-        List<Passenger> waitingRoom; // Passengers in the waiting room
+    class Gate {
+        List<PassengerId> waitingRoom; // Passengers in the waiting room
         Flight currentFlight;
         int gateNum;
 
-        void checkIn(Passenger passenger) {
+        void checkIn(PassengerId passenger) {
             waitingRoom.add(passenger);
         }
         void startBoarding() {

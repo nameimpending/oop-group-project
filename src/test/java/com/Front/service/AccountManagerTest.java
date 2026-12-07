@@ -1,4 +1,4 @@
-package src.test.java.com.company;
+package com.Front.service;
 
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
