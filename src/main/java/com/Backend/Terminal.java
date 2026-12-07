@@ -8,16 +8,20 @@ public class Terminal {
     List<Gate> gates = new ArrayList<>();
 
     class Gate {
-        List<PassengerId> waitingRoom; // Passengers in the waiting room
+        List<PassengerId> waitingRoom = new ArrayList<>(); // Passengers in the waiting room
         Flight currentFlight;
         int gateNum;
 
         void checkIn(PassengerId passenger) {
+            if (waitingRoom.contains(passenger)) {
+                throw new IllegalArgumentException("Passenger with this ID already exists in the waiting room");
+            }
             waitingRoom.add(passenger);
         }
         void startBoarding() {
-            //Board the current passengers in the waiting room
-            //Board in order of seats not in order of the waitingRoom list
+            for (PassengerId passenger : waitingRoom ) {
+                currentFlight.plane.boardPassenger(passenger);
+            }
         }
         public Gate(int num) {
             gateNum = num;

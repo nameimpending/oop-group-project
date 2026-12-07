@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
@@ -60,6 +61,20 @@ class BackendAirportGatewayTest {
     }
 
     @Test
+    void airplaneAssignsSeatTypesForDifferentLayoutWidths() {
+        assertSeatTypes(3, Airplane.Seat.SeatType.WINDOW, Airplane.Seat.SeatType.AISLE,
+                Airplane.Seat.SeatType.WINDOW);
+        assertSeatTypes(4, Airplane.Seat.SeatType.WINDOW, Airplane.Seat.SeatType.AISLE,
+                Airplane.Seat.SeatType.AISLE, Airplane.Seat.SeatType.WINDOW);
+        assertSeatTypes(5, Airplane.Seat.SeatType.WINDOW, Airplane.Seat.SeatType.AISLE,
+                Airplane.Seat.SeatType.AISLE, Airplane.Seat.SeatType.MIDDLE,
+                Airplane.Seat.SeatType.WINDOW);
+        assertSeatTypes(6, Airplane.Seat.SeatType.WINDOW, Airplane.Seat.SeatType.MIDDLE,
+                Airplane.Seat.SeatType.AISLE, Airplane.Seat.SeatType.AISLE,
+                Airplane.Seat.SeatType.MIDDLE, Airplane.Seat.SeatType.WINDOW);
+    }
+
+    @Test
     void reserveAndReleaseSeatUpdateAvailability() {
         Flight flight = flight("New York", "Boston", LocalDate.of(2026, 12, 6), 1);
         Airplane.Seat seat = flight.plane.getSeat(0, 0);
@@ -76,6 +91,24 @@ class BackendAirportGatewayTest {
         assertFalse(seat.reserved);
         assertNull(seat.inSeat);
         assertEquals(List.of(seat), gateway.availableSeats(flight));
+    }
+
+    @Test
+    void priceForAppliesTheMultiplierForEachSeatClass() {
+        Flight flight = flight("New York", "Boston", LocalDate.of(2026, 12, 6), 4);
+        Airplane.Seat.TravelClass[] seatClasses = Airplane.Seat.TravelClass.values();
+        BigDecimal[] expectedFares = {
+                new BigDecimal("300.00"),
+                new BigDecimal("200.00"),
+                new BigDecimal("130.00"),
+                new BigDecimal("100.00")
+        };
+
+        for (int i = 0; i < seatClasses.length; i++) {
+            Airplane.Seat seat = flight.plane.getSeat(0, i);
+            seat.seatClass = seatClasses[i];
+            assertEquals(expectedFares[i], gateway.priceFor(flight, seat));
+        }
     }
 
     @Test
@@ -110,5 +143,14 @@ class BackendAirportGatewayTest {
                 .times(date.atTime(9, 0), date.atTime(11, 0))
                 .flightNumber(123)
                 .build();
+    }
+
+    private void assertSeatTypes(int columnCount, Airplane.Seat.SeatType... expectedTypes) {
+        Airplane airplane = new Airplane(1, "Test Plane", 1, columnCount);
+
+        for (int col = 0; col < columnCount; col++) {
+            assertEquals(expectedTypes[col], airplane.getSeat(0, col).seatType,
+                    "Unexpected seat type at column " + col + " in a " + columnCount + "-column layout");
+        }
     }
 }

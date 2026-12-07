@@ -47,8 +47,7 @@ public final class BackendAirportGateway implements AirportGateway {
 
     @Override
     public BigDecimal priceFor(Flight flight, Airplane.Seat seat) {
-        //TODO: Finish pricing system
-        return new BigDecimal("1234.56"); // Placeholder value!
+        return pricing.calculateFare(flight, seat);
     }
 
     @Override
