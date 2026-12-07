@@ -1,10 +1,10 @@
 package com.Backend;
 import java.util.List;
-import com.Front.model.Passenger;
+
 public class Airplane {
     private final int ID;
     String planeName;
-    List<Passenger> passengers;
+    List<PassengerId> passengers;
     Seat[][] seats;
     int rows = 20;
     int cols = 4;
@@ -13,23 +13,39 @@ public class Airplane {
         public enum TravelClass {
             FIRST_CLASS, BUSINESS, PREMIUM_ECO, ECONOMY
         }
+        public enum SeatType {
+            AISLE, MIDDLE, WINDOW
+        }
         int rowNumber;
         int colNumber;
         TravelClass seatClass;
-        boolean occupied = false;
-        Passenger inSeat;
+        SeatType seatType;
 
-        Seat(int row, int col, TravelClass newClass) {
+        boolean reserved = false;
+        boolean occupied = false;
+        PassengerId inSeat;
+
+
+        Seat(int row, int col, TravelClass newClass, SeatType newType) {
             rowNumber = row;
             colNumber = col;
             seatClass = newClass;
+            seatType = newType;
             occupied = false;
         }
 
         String getString() {
-            //TODO: Convert row and col to str
-            return "1A";
+            StringBuilder columnLabel = new StringBuilder();
+            int column = colNumber + 1;
+            while (column > 0) {
+                column--;
+                columnLabel.append((char) ('A' + column % 26));
+                column /= 26;
+            }
+
+            return (rowNumber + 1) + columnLabel.reverse().toString();
         }
+
     }
 
     private boolean airborne = false;
@@ -43,13 +59,13 @@ public class Airplane {
         seats = new Seat[rows][cols];
         for (int row = 0; row < rows; row++) {
             for (int col = 0; col < cols; col++) {
-                //TODO: Automatically adjust travel class
-                seats[row][col] = new Seat(row, col, Seat.TravelClass.ECONOMY);
+                //TODO: Automatically adjust travel class and seat type
+                seats[row][col] = new Seat(row, col, Seat.TravelClass.ECONOMY, Seat.SeatType.MIDDLE);
             }
         }
     }
 
-    public void boardPassenger(Passenger passenger) {
+    public void boardPassenger(PassengerId passenger) {
         //TODO: Get the passengers Seat from their Ticket and seat them there
     }
 
@@ -61,10 +77,12 @@ public class Airplane {
             }
         }
     }
-    public void takeoff() {
+    public void takeoff(Airport.Runway departingRunway) {
+
         airborne = true;
     }
-    public void landFlight() {
+    public void landFlight(Airport.Runway arrivalRunway) {
+        //TODO: Land the plane at a runway
         airborne = false;
         unboardPassengers();
     }
