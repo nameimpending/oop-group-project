@@ -13,6 +13,8 @@ public class Flight {
     Terminal arrivalTerminal;
     int flightNumber;
 
+
+
     enum FlightStatus {
         SCHEDULED, DELAYED, BOARDING, DEPARTED, CANCELLED
     }
