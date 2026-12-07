@@ -26,7 +26,7 @@ class BackendAirportGatewayTest {
 
     @Test
     void searchFlightsReturnsMatchingRouteAndDateAndExcludesCancelledFlights() {
-        Airport airport = new Airport("Test Airport", "TST");
+        Airport airport = new Airport("Test Airport", "TST", new Location("Test City", 0, 0));
         Flight matching = flight("New York", "Boston", LocalDate.of(2026, 12, 6), 2);
         Flight differentRoute = flight("New York", "Chicago", LocalDate.of(2026, 12, 6), 2);
         Flight differentDate = flight("New York", "Boston", LocalDate.of(2026, 12, 7), 2);
@@ -91,6 +91,50 @@ class BackendAirportGatewayTest {
         assertFalse(seat.reserved);
         assertNull(seat.inSeat);
         assertEquals(List.of(seat), gateway.availableSeats(flight));
+    }
+
+    @Test
+    void landingReleasesRunwayAndUnboardsPassengers() {
+        Flight flight = flight("New York", "Boston", LocalDate.of(2026, 12, 6), 1);
+        Airplane airplane = flight.plane;
+        Airplane.Seat seat = airplane.getSeat(0, 0);
+        PassengerId passenger = PassengerId.next();
+        seat.reserved = true;
+        seat.occupied = true;
+        seat.inSeat = passenger;
+
+        Airport airport = new Airport("Test Airport", "TST", new Location("Test City", 0, 0));
+        Airport.Runway runway = airport.new Runway(1, 1000);
+        airport.addRunway(runway);
+        airplane.takeoff(runway, flight);
+
+        airplane.landFlight(runway, flight);
+
+        assertEquals(Flight.FlightStatus.LANDED, flight.status);
+        assertFalse(seat.occupied);
+        assertNull(seat.inSeat);
+        assertEquals(runway, airport.findAvailableRunway(1000));
+    }
+
+    @Test
+    void runwayOccupancyIsDerivedFromCurrentFlightAndOnlyOwnerCanReleaseIt() {
+        Flight occupyingFlight = flight("New York", "Boston", LocalDate.of(2026, 12, 6), 1);
+        Flight otherFlight = flight("New York", "Boston", LocalDate.of(2026, 12, 7), 1);
+        Airport airport = new Airport("Test Airport", "TST", new Location("Test City", 0, 0));
+        Airport.Runway runway = airport.new Runway(1, 1000);
+        airport.addRunway(runway);
+
+        runway.occupyRunway(occupyingFlight);
+
+        assertTrue(runway.isOccupied());
+        assertThrows(IllegalStateException.class, () -> runway.releaseRunway(otherFlight));
+        assertTrue(runway.isOccupied());
+        assertThrows(IllegalStateException.class, () -> airport.findAvailableRunway(1000));
+
+        runway.releaseRunway(occupyingFlight);
+
+        assertFalse(runway.isOccupied());
+        assertEquals(runway, airport.findAvailableRunway(1000));
     }
 
     @Test

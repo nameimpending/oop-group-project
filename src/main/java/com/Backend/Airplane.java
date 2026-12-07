@@ -124,14 +124,40 @@ public class Airplane {
             }
         }
     }
-    public void takeoff(Airport.Runway departingRunway) {
+    public void takeoff(Airport.Runway departingRunway, Flight flight) {
+        if (airborne) throw new IllegalStateException("Airplane is already airborne");
+        if (flight == null || flight.plane != this) {
+            throw new IllegalArgumentException("Flight must use this airplane");
+        }
+
+        departingRunway.occupyRunway(flight);
+        try {
+            airborne = true;
+            flight.setStatus(Flight.FlightStatus.DEPARTED);
+        } finally {
+            // Releases the runway regardless of what happens in case something goes wrong during the takeoff process
+            departingRunway.releaseRunway(flight);
+        }
 
         airborne = true;
     }
-    public void landFlight(Airport.Runway arrivalRunway) {
-        //TODO: Land the plane at a runway
-        airborne = false;
-        unboardPassengers();
+    public void landFlight(Airport.Runway arrivalRunway, Flight flight) {
+        if (!airborne) throw new IllegalStateException("Airplane is currently landed");
+        if (arrivalRunway == null) {
+            throw new IllegalArgumentException("Arrival runway cannot be null");
+        }
+        if (flight == null || flight.plane != this) {
+            throw new IllegalArgumentException("Flight must use this airplane");
+        }
+
+        arrivalRunway.occupyRunway(flight);
+        try {
+            unboardPassengers();
+            airborne = false;
+            flight.setStatus(Flight.FlightStatus.LANDED);
+        } finally {
+            arrivalRunway.releaseRunway(flight);
+        }
     }
 
     public Seat getSeat(int row, int col) {
