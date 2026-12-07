@@ -21,10 +21,18 @@ public class AdminPanel {
     private static final Path FLIGHTS_FILE = Path.of("data", "flights.json");
     private static final ObjectMapper JSON = new ObjectMapper();
 
+    private final AirportRegistry airports;
+    public AdminPanel(AirportRegistry airports) {
+        this.airports = airports;
+    }
+
+    //region User Input/choice handling
     public void AdminTerminal() {
 
     }
 
+    //endregion
+    //region Admin Functions
     public void ScheduleFlight() {
         //TODO: Interface for user to supply info here
         Flight flight = new Flight.Builder()
@@ -32,7 +40,7 @@ public class AdminPanel {
     }
 
     public void RegisterPlane() {
-
+        // Register a plane for an airport
     }
 
     public void RegisterAirport() {
@@ -43,7 +51,7 @@ public class AdminPanel {
         // add terminals and runways
     }
 
-
+    //endregion
 
     //region Read/Write
 
