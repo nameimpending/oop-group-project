@@ -4,8 +4,6 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import com.Front.service.AccountManager;
-import com.Front.service.ServiceExceptions;
 import org.junit.jupiter.api.Test;
 
 class AccountManagerTest {
