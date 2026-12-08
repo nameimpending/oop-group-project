@@ -1,63 +1,86 @@
 package com.Front.service;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import com.Backend.Airplane.Seat;
+import com.Backend.AirportRegistry;
+import com.Backend.BackendAirportGateway;
+import com.Backend.DemoData;
 import com.Backend.Flight;
-import com.Backend.PassengerId;
+import com.Backend.PricingService;
 import com.Front.model.ModelExceptions;
 import com.Front.model.Passenger;
 import com.Front.model.Ticket;
 
 class BookingServiceTest {
-    private int seatsReleased = 0; // counts how often the booking logic gave a seat back
+    private AirportGateway gateway;
+    private BookingService booking;
+    private Flight flight;
+    private Seat seat;
 
-    private final BookingService booking = new BookingService(new NoBackendGateway() {
-        @Override public BigDecimal priceFor(Flight f, Seat s)       { return new BigDecimal("100.00"); }
-        @Override public void reserveSeat(Flight f, Seat s, PassengerId id) { /* always succeeds */ }
-        @Override public void releaseSeat(Flight f, Seat s)          { seatsReleased++; }
-    });
+    @BeforeEach
+    void setUp() {
+        AirportRegistry registry = new AirportRegistry();
+        DemoData.load(registry);
+        gateway = new BackendAirportGateway(registry, new PricingService());
+        booking = new BookingService(gateway);
+
+        flight = gateway.searchFlights("Toronto", "Vancouver", LocalDate.of(2026, 12, 20))
+                .getFirst();
+        seat = gateway.availableSeats(flight).getFirst();
+    }
 
     @Test
     void failedPaymentReleasesTheSeat() {
-        Passenger broke = new Passenger("Broke");                       // balance 0
+        Passenger broke = new Passenger("Broke");
         assertThrows(ModelExceptions.InsufficientFundsException.class,
-                () -> booking.book(broke, null, null));
-        assertEquals(1, seatsReleased);                                 // no ghost reservation
+                () -> booking.book(broke, flight, seat));
+        assertTrue(gateway.availableSeats(flight).contains(seat));
         assertTrue(broke.getTickets().isEmpty());
     }
 
     @Test
     void successfulBookingChargesAndStoresTicket() {
+        BigDecimal price = gateway.priceFor(flight, seat);
         Passenger p = new Passenger("Alex");
-        p.deposit(new BigDecimal("150.00"));
-        Ticket ticket = booking.book(p, null, null);
+        p.deposit(price.add(new BigDecimal("50.00")));
+
+        Ticket ticket = booking.book(p, flight, seat);
+
         assertEquals(new BigDecimal("50.00"), p.getBalance());
+        assertTrue(!gateway.availableSeats(flight).contains(seat));
         assertTrue(p.getTickets().contains(ticket));
-        assertEquals(0, seatsReleased);
     }
 
     @Test
     void cancelRefundsReleasesAndRemoves() {
+        BigDecimal price = gateway.priceFor(flight, seat);
         Passenger p = new Passenger("Alex");
-        p.deposit(new BigDecimal("100.00"));
-        Ticket ticket = booking.book(p, null, null);                    // balance now 0
-        assertEquals(new BigDecimal("100.00"), booking.cancel(p, ticket));
-        assertEquals(new BigDecimal("100.00"), p.getBalance());
-        assertEquals(1, seatsReleased);
+        p.deposit(price);
+        Ticket ticket = booking.book(p, flight, seat);
+
+        BigDecimal refund = booking.cancel(p, ticket);
+
+        assertEquals(price, refund);
+        assertEquals(0, BigDecimal.ZERO.compareTo(p.getBalance()));
+        assertTrue(gateway.availableSeats(flight).contains(seat));
         assertTrue(p.getTickets().isEmpty());
     }
 
     @Test
     void cancellingSomeoneElsesTicketIsRejected() {
+        BigDecimal price = gateway.priceFor(flight, seat);
         Passenger owner = new Passenger("Owner");
-        owner.deposit(new BigDecimal("100.00"));
-        Ticket ticket = booking.book(owner, null, null);
+        owner.deposit(price);
+        Ticket ticket = booking.book(owner, flight, seat);
+
         assertThrows(ServiceExceptions.TicketNotFoundException.class,
                 () -> booking.cancel(new Passenger("Thief"), ticket));
     }

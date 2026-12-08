@@ -41,10 +41,10 @@ const views = {
     const data = await api("/seats?flight=" + bookingFlight);
     const chosen = data.seats.find(s => s.label === selectedSeat);
     const seats = data.seats.map(s => `<button type="button" class="seat${s.label === selectedSeat ? " sel" : ""}"
-      data-act="pick" data-seat="${esc(s.label)}">${esc(s.label)}</button>`).join("");
+      data-act="pick" data-seat="${esc(s.label)}">${esc(s.label)}<br>${money(s.price)}</button>`).join("");
     return `<h1>${esc(data.flight)}</h1>
       ${data.seats.length ? `<div class="seats" role="group" aria-label="Available seats">${seats}</div>` : `<p class="muted">This flight is full.</p>`}
-      <p>${chosen ? `Seat ${esc(chosen.label)}: ${money(chosen.price)}.` : "Select a seat to see its price."}</p>
+      <p>${chosen ? `${esc(chosen.label)}: ${money(chosen.price)}` : "Select a seat to see its price."}</p>
       <p class="muted">Your balance: ${money(me.balance)}</p>
       <button class="btn" data-act="book">Book this seat</button>
       <a class="btn alt" href="#search">Back to flights</a>`;
