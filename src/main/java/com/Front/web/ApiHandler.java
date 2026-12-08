@@ -231,13 +231,15 @@ public class ApiHandler implements HttpHandler {
             status = e.status; payload = obj("error", e.getMessage());
         } catch (ModelExceptions.ModelException | ServiceExceptions.ServiceException e) {
             status = 400; payload = obj("error", e.getMessage());          // messages are written for the user
-        } catch (JsonParseException | IllegalStateException e) {
-            status = 400; payload = obj("error", "Bad request");
         } catch (UnsupportedOperationException e) {
             status = 503; payload = obj("error", e.getMessage());          // e.g. "Backend not connected yet"
         } catch (Exception e) {
             e.printStackTrace();                                           // details stay in the console
             status = 500; payload = obj("error", "Server error");
+        } catch (JsonParseException e) {
+            status = 400; payload = obj("error", "Bad request");
+        } catch (IllegalStateException | IllegalArgumentException e) {
+            status = 409; payload = obj("error", e.getMessage());          // backend rule broken
         }
         byte[] bytes = GSON.toJson(payload).getBytes(StandardCharsets.UTF_8);
         ex.getResponseHeaders().set("Content-Type", "application/json; charset=utf-8");
@@ -248,6 +250,11 @@ public class ApiHandler implements HttpHandler {
     /** Empty body = empty object. Capped at 10 KB since every legitimate request is tiny. */
     private static JsonObject readBody(HttpExchange ex) throws IOException {
         String text = new String(ex.getRequestBody().readNBytes(10_000), StandardCharsets.UTF_8);
-        return text.isBlank() ? new JsonObject() : JsonParser.parseString(text).getAsJsonObject();
+        if (text.isBlank()) return new JsonObject();
+        try {
+            return JsonParser.parseString(text).getAsJsonObject();
+        } catch (IllegalStateException e) {
+            throw new HttpError(400, "Bad request");
+        }
     }
 }
