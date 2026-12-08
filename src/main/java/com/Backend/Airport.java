@@ -34,6 +34,14 @@ public class Airport {
             length = len;
         }
 
+        public int getId() {
+            return runwayId;
+        }
+
+        public float getLength() {
+            return length;
+        }
+
         void occupyRunway(Flight flight) {
             if (flight == null) throw new IllegalArgumentException("Flight cannot be null");
             if (isOccupied()) throw new IllegalStateException("Runway is occupied");
