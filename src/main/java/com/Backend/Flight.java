@@ -10,6 +10,7 @@ public class Flight {
     LocalDateTime departureTime;
     LocalDateTime arrivalTime;
     Terminal departureTerminal;
+    Integer departureGateNumber;
     Terminal arrivalTerminal;
     int flightNumber;
 
@@ -59,6 +60,7 @@ public class Flight {
         private LocalDateTime departureTime;
         private LocalDateTime arrivalTime;
         private Terminal departureTerminal;
+        private Integer departureGateNumber;
         private Terminal arrivalTerminal;
         private int flightNumber;
 
@@ -86,6 +88,11 @@ public class Flight {
             return this;
         }
 
+        public Builder departureGateNumber(Integer gateNumber) {
+            this.departureGateNumber = gateNumber;
+            return this;
+        }
+
         public Builder flightNumber(int flightNumber) {
             this.flightNumber = flightNumber;
             return this;
@@ -109,6 +116,7 @@ public class Flight {
             flight.departureTime = departureTime;
             flight.arrivalTime = arrivalTime;
             flight.departureTerminal = departureTerminal;
+            flight.departureGateNumber = departureGateNumber;
             flight.arrivalTerminal = arrivalTerminal;
             flight.flightNumber = flightNumber;
             flight.status = FlightStatus.SCHEDULED;

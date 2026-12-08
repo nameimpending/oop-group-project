@@ -35,6 +35,15 @@ public class InputReader {
         throw new UiExceptions.InvalidInputException("Enter a number from " + min + " to " + max);
     }
 
+    public int readPositiveInt(String prompt) {
+        String text = readLine(prompt);
+        try {
+            int value = Integer.parseInt(text);
+            if (value > 0) return value;
+        } catch (NumberFormatException ignored) { /* falls through to the error below */ }
+        throw new UiExceptions.InvalidInputException("Enter a positive whole number");
+    }
+
     public BigDecimal readMoney(String prompt) {
         try {
             BigDecimal value = new BigDecimal(readLine(prompt));

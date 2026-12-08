@@ -112,7 +112,6 @@ public final class BackendAirportGateway implements AirportGateway {
                 + " (Terminal " + arrivalTerminal + ")"
                 + " | Airplane: " + airplane;
     }
-    //TODO: Tidy the output of these classes up so that the enums are displayed better
     @Override
     public String describeSeat(Airplane.Seat seat) {
         if (seat == null) {
