@@ -1,5 +1,7 @@
 package com;
 
+import com.Backend.AirportRegistry;
+import com.Backend.BackendAirportGateway;
 import com.Front.service.*;
 import com.Front.ui.ConsoleMenu;
 import com.Front.ui.InputReader;
@@ -12,11 +14,14 @@ import java.io.IOException;
 public class Main {
     public static void main(String[] args) throws IOException {
         // Swap for the real adapter once the backend exposes its API; nothing else changes.
-        AirportGateway gateway = new NoBackendGateway();
+        AirportRegistry registry = new AirportRegistry();
+        DemoData.load(registry);                          // his seed method
+        AirportGateway gateway = new BackendAirportGateway(registry);
 
         AccountManager accounts = new AccountManager();
         BookingService booking = new BookingService(gateway);
         CheckInService checkIn = new CheckInService(gateway);
+        
 
         if (args.length > 0 && args[0].equals("--web")) {
             new WebServer(8080, new ApiHandler(accounts, booking, checkIn, gateway)).start();
