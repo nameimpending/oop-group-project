@@ -49,6 +49,40 @@ class BackendAirportGatewayTest {
     }
 
     @Test
+    void registryWithTwoAirportsAndFlightsBetweenThemCanSearchBothDirections() {
+        Airport newYork = new Airport("New York Airport", "NYC", new Location("New York", 40.7, -74.0));
+        Airport boston = new Airport("Boston Airport", "BOS", new Location("Boston", 42.4, -71.0));
+        airports.addAirport(newYork);
+        airports.addAirport(boston);
+
+        Airplane outboundPlane = new Airplane(1, "Outbound Plane", 10, 4);
+        Airplane returnPlane = new Airplane(2, "Return Plane", 10, 4);
+        LocalDate travelDate = LocalDate.of(2026, 12, 10);
+        Flight outbound = new Flight.Builder()
+                .plane(outboundPlane)
+                .route(newYork.airportLocation, boston.airportLocation)
+                .times(travelDate.atTime(9, 0), travelDate.atTime(10, 0))
+                .flightNumber(201)
+                .build();
+        Flight returning = new Flight.Builder()
+                .plane(returnPlane)
+                .route(boston.airportLocation, newYork.airportLocation)
+                .times(travelDate.atTime(15, 0), travelDate.atTime(16, 0))
+                .flightNumber(202)
+                .build();
+        newYork.addFlight(outbound);
+        boston.addFlight(returning);
+
+        assertEquals(List.of(newYork, boston), airports.getAirports());
+        assertEquals(List.of(outbound),
+                gateway.searchFlights("New York", "Boston", travelDate));
+        assertEquals(List.of(returning),
+                gateway.searchFlights("Boston", "New York", travelDate));
+        assertEquals(outboundPlane, outbound.plane);
+        assertEquals(returnPlane, returning.plane);
+    }
+
+    @Test
     void availableSeatsReturnsOnlyUnreservedAndUnoccupiedSeats() {
         Flight flight = flight("New York", "Boston", LocalDate.of(2026, 12, 6), 3);
         Airplane.Seat reservedSeat = flight.plane.getSeat(0, 0);

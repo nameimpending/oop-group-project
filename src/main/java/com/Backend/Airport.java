@@ -2,6 +2,7 @@ package com.Backend;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 public class Airport {
     // Class that holds all terminals.
@@ -13,8 +14,11 @@ public class Airport {
     Location airportLocation;
 
     public Airport(String newName, String newCode, Location newLocation){
+        if (newCode == null || !newCode.matches("[A-Za-z]{3}")) {
+            throw new IllegalArgumentException("IATA code must be exactly three letters");
+        }
         airportName = newName;
-        iataCode = newCode;
+        iataCode = newCode.toUpperCase(Locale.ROOT);
         airportLocation = newLocation;
         //TODO: Make sure user creates at least one runway
 

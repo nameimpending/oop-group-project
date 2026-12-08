@@ -2,7 +2,7 @@ package com.Backend;
 import java.util.List;
 
 public class Airplane {
-    private final int ID;
+    final int ID;
     String planeName;
     List<PassengerId> passengers;
     Seat[][] seats;
@@ -94,6 +94,10 @@ public class Airplane {
                 seats[row][col] = new Seat(row, col, travelClass, seatType);
             }
         }
+    }
+
+    public int getId() {
+        return ID;
     }
 
     public void boardPassenger(PassengerId passenger) {
