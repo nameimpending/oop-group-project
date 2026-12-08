@@ -12,7 +12,8 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.List;
-
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  This panel is used for managing internal info about the airport that shouldn't be
@@ -118,8 +119,12 @@ public class AdminPanel {
     //region Admin Functions
 
     private void saveCurrentData() {
-        // Connect this to saveData(...) once domain-to-JSON conversion is implemented.
-        System.out.println("Saving data is not wired up yet.");
+        try {
+            saveData(toAppData());
+            System.out.println("Data saved successfully.");
+        } catch (IOException e) {
+            System.out.println("Could not save data: " + e.getMessage());
+        }
     }
 
     private void scheduleFlight() {
@@ -329,14 +334,139 @@ public class AdminPanel {
     //region Read/Write
 
     // Persistence
-    private AppData loadData() throws IOException { return null; } //placeholder
-    private void saveData(AppData data) throws IOException { }
+    private static final Path APP_DATA_FILE = Path.of("data", "airport-data.json");
+
+    private AppData loadData() throws IOException {
+        if (Files.notExists(APP_DATA_FILE)) {
+            return new AppData(new ArrayList<>(), new ArrayList<>(), new ArrayList<>());
+        }
+
+        return JSON.readValue(APP_DATA_FILE.toFile(), AppData.class);
+    }
+
+    private void saveData(AppData data) throws IOException {
+        Files.createDirectories(APP_DATA_FILE.getParent());
+        JSON.writerWithDefaultPrettyPrinter()
+                .writeValue(APP_DATA_FILE.toFile(), data);
+    }
+
+    /* Function that creates an AirportRegistry from the saved data to use for the program. */
+    private AirportRegistry toAirportRegistry(AppData data) {
+        AirportRegistry registry = new AirportRegistry();
+        Map<String, Airport> airportsByIata = new HashMap<>();
+        Map<Integer, Airplane> airplanesById = new HashMap<>();
+
+        for (AirportData saved : data.airports()) {
+            Airport airport = new Airport(
+                    saved.name(),
+                    saved.iataCode(),
+                    new Location(saved.city(), saved.latitude(), saved.longitude()));
+
+            for (TerminalData terminal : saved.terminals()) {
+                airport.addTerminal(new Terminal(terminal.id(), terminal.gateCount()));
+            }
+
+            for (RunwayData runway : saved.runways()) {
+                airport.addRunway(airport.new Runway(runway.id(), runway.length()));
+            }
+
+            registry.addAirport(airport);
+            airportsByIata.put(airport.iataCode, airport);
+        }
+
+        for (AirplaneData saved : data.airplanes()) {
+            Airplane airplane = new Airplane(
+                    saved.id(), saved.name(), saved.rows(), saved.columns());
+
+            registry.addAirplane(airplane);
+            airplanesById.put(airplane.getId(), airplane);
+        }
+
+        for (FlightData saved : data.flights()) {
+            Airport departure = airportsByIata.get(saved.departureIata());
+            Airport arrival = airportsByIata.get(saved.arrivalIata());
+            Airplane airplane = airplanesById.get(saved.airplaneId());
+
+            if (departure == null || arrival == null || airplane == null) {
+                throw new IllegalStateException(
+                        "Flight " + saved.flightNumber()
+                                + " refers to an unknown airport or airplane");
+            }
+
+            Flight flight = new Flight.Builder()
+                    .plane(airplane)
+                    .route(departure.airportLocation, arrival.airportLocation)
+                    .times(
+                            LocalDateTime.parse(saved.departureTime()),
+                            LocalDateTime.parse(saved.arrivalTime()))
+                    .flightNumber(saved.flightNumber())
+                    .build();
+
+            departure.addFlight(flight);
+        }
+
+        return registry;
+    }
 
     public record AppData(
             List<AirportData> airports,
             List<AirplaneData> airplanes,
             List<FlightData> flights
     ) {}
+
+    private AppData toAppData() {
+        List<Airport> registeredAirports = airports.getAirports();
+
+        List<AirportData> airportData = registeredAirports.stream()
+                .map(airport -> new AirportData(
+                        airport.airportName,
+                        airport.iataCode,
+                        airport.airportLocation.name,
+                        airport.airportLocation.coordinates.latitude(),
+                        airport.airportLocation.coordinates.longitude(),
+                        airport.terminals.stream()
+                                .map(terminal ->
+                                        new TerminalData(terminal.terminalID, terminal.gates.size()))
+                                .toList(),
+                        airport.runways.stream()
+                                .map(runway ->
+                                        new RunwayData(runway.getId(), runway.getLength()))
+                                .toList()))
+                .toList();
+
+        List<AirplaneData> airplaneData = airports.getAirplanes().stream()
+                .map(airplane -> new AirplaneData(
+                        airplane.getId(),
+                        airplane.planeName,
+                        airplane.rows,
+                        airplane.cols))
+                .toList();
+
+        List<FlightData> flightData = registeredAirports.stream()
+                .flatMap(airport -> airport.listFlights().stream()
+                        .map(flight -> new FlightData(
+                                flight.flightNumber,
+                                findAirportIata(registeredAirports, flight.departureLocation),
+                                findAirportIata(registeredAirports, flight.arrivalLocation),
+                                flight.plane.getId(),
+                                flight.departureTime.toString(),
+                                flight.arrivalTime.toString())))
+                .toList();
+
+        return new AppData(airportData, airplaneData, flightData);
+    }
+
+
+
+    private String findAirportIata(List<Airport> airports, Location location) {
+        return airports.stream()
+                .filter(airport -> airport.airportLocation == location)
+                .map(airport -> airport.iataCode)
+                .findFirst()
+                .orElseThrow(() -> new IllegalStateException(
+                        "No registered airport matches flight location " + location.name));
+    }
+
 
     public record AirportData(
             String name,
