@@ -1,15 +1,16 @@
 package com.Front.web;
 
-import static org.junit.jupiter.api.Assertions.*;
-
 import java.net.http.HttpResponse;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.Test;
 
 /** Searching, booking and tickets. The fake backend has no flights, so these cover the edges. */
 class FlightApiTest extends WebTestBase {
     @Test
     void searchWithNoMatchesReturnsAnEmptyList() throws Exception {
-        HttpResponse<String> response = get("/api/flights?from=Toronto&to=Vancouver&date=2026-12-20");
+        HttpResponse<String> response = get("/api/flights?from=Toronto&to=Vancouver&date=2026-12-25");
         assertEquals(200, response.statusCode());
         assertEquals("[]", response.body());
     }
