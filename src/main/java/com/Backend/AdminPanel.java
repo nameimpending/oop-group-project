@@ -2,7 +2,6 @@ package com.Backend;
 
 import com.Front.ui.InputReader;
 import com.Front.ui.UiExceptions;
-import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import java.io.IOException;
@@ -12,26 +11,33 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.List;
-
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  This panel is used for managing internal info about the airport that shouldn't be
- accessed on the client side.
+ accessed/changed on the user side.
  Allows you to add and edit information about the available airports and the classes they contain.
  **/
 public class AdminPanel {
 
     // Read from and write to data files that the frontend can also use
-    private static final Path FLIGHTS_FILE = Path.of("data", "flights.json");
+    private static final Path APP_DATA_FILE = Path.of("data", "airport-data.json");
     private static final ObjectMapper JSON = new ObjectMapper();
 
     private final AirportRegistry airports;
     private final InputReader in;
+    private final Path appDataFile;
     private boolean running;
 
     public AdminPanel(AirportRegistry airports, InputReader in) {
+        this(airports, in, APP_DATA_FILE);
+    }
+
+    AdminPanel(AirportRegistry airports, InputReader in, Path appDataFile) {
         this.airports = airports;
         this.in = in;
+        this.appDataFile = appDataFile;
     }
 
     //region User Input/choice handling
@@ -60,7 +66,8 @@ public class AdminPanel {
         System.out.println("5. List flights");
         System.out.println("6. List airports");
         System.out.println("7. Save data");
-        System.out.println("8. Exit");
+        System.out.println("8. Takeoff flight");
+        System.out.println("9. Exit");
     }
     private void handleChoice(int choice) {
         switch (choice) {
@@ -71,8 +78,9 @@ public class AdminPanel {
             case 5 -> listFlights();
             case 6 -> listAirports();
             case 7 -> saveCurrentData();
-            case 8 -> running = false;
-            default -> throw new UiExceptions.InvalidInputException("Choose an option from 1 to 8");
+            case 8 -> takeoffFlight();
+            case 9 -> running = false;
+            default -> throw new UiExceptions.InvalidInputException("Choose an option from 1 to 9");
         }
     }
     // Input helpers
@@ -101,6 +109,21 @@ public class AdminPanel {
         return coordinate;
     }
 
+    private float readRunwayLength() {
+        String input = readRequiredText("Runway length (meters)");
+        final float length;
+        try {
+            length = Float.parseFloat(input);
+        } catch (NumberFormatException e) {
+            throw new UiExceptions.InvalidInputException("Runway length must be a positive number");
+        }
+
+        if (!Float.isFinite(length) || length <= 0) {
+            throw new UiExceptions.InvalidInputException("Runway length must be a positive number");
+        }
+        return length;
+    }
+
     private LocalDateTime readDateTime(String prompt) {
         String input = readRequiredText(prompt + " (yyyy-mm-ddTHH:mm)");
         try {
@@ -111,15 +134,72 @@ public class AdminPanel {
     }
 
     private int readChoice() {
-        return in.readInt("Choose", 1, 8);
+        return in.readInt("Choose", 1, 9);
     }
 
     //endregion
     //region Admin Functions
 
     private void saveCurrentData() {
-        // Connect this to saveData(...) once domain-to-JSON conversion is implemented.
-        System.out.println("Saving data is not wired up yet.");
+        try {
+            saveData(toAppData());
+            System.out.println("Data saved successfully.");
+        } catch (IOException e) {
+            System.out.println("Could not save data: " + e.getMessage());
+        }
+    }
+
+    private void takeoffFlight() {
+        List<Flight> scheduledFlights = airports.getAirports().stream()
+                .flatMap(airport -> airport.listFlights().stream())
+                .filter(flight -> flight.status == Flight.FlightStatus.SCHEDULED)
+                .toList();
+
+        if (scheduledFlights.isEmpty()) {
+            System.out.println("No scheduled flights are available for takeoff.");
+            return;
+        }
+
+        System.out.println("Scheduled flights:");
+        for (int i = 0; i < scheduledFlights.size(); i++) {
+            Flight flight = scheduledFlights.get(i);
+            System.out.println((i + 1) + ". Flight " + flight.flightNumber
+                    + " | " + flight.departureLocation.name
+                    + " -> " + flight.arrivalLocation.name);
+        }
+
+        Flight flight = scheduledFlights.get(
+                in.readInt("Choose flight", 1, scheduledFlights.size()) - 1);
+
+        Airport departureAirport = airports.getAirports().stream()
+                .filter(airport -> airport.airportLocation == flight.departureLocation)
+                .findFirst()
+                .orElseThrow(() -> new IllegalStateException(
+                        "No registered departure airport found for flight " + flight.flightNumber));
+
+        Terminal.Gate departureGate = flight.departureTerminal == null
+                ? null
+                : flight.departureTerminal.gates.stream()
+                        .filter(gate -> gate.currentFlight == flight)
+                        .findFirst()
+                        .orElse(null);
+        if (departureGate == null) {
+            System.out.println("Flight has no assigned departure gate.");
+            return;
+        }
+
+        try {
+            departureGate.startBoarding();
+            Airport.Runway runway = departureAirport.findAvailableRunway(0f);
+            flight.plane.takeoff(runway, flight);
+
+            departureGate.currentFlight = null;
+
+            System.out.println("Flight " + flight.flightNumber + " has taken off.");
+        } catch (IllegalStateException | IllegalArgumentException e) {
+            System.out.println("Could not take off flight "
+                    + flight.flightNumber + ": " + e.getMessage());
+        }
     }
 
     private void scheduleFlight() {
@@ -133,6 +213,17 @@ public class AdminPanel {
             System.out.println("Register an airplane before scheduling a flight.");
             return;
         }
+
+        long nextFlightNumber = registeredAirports.stream()
+                .flatMap(airport -> airport.listFlights().stream())
+                .mapToLong(flight -> flight.flightNumber)
+                .max()
+                .orElse(0) + 1;
+        if (nextFlightNumber > Integer.MAX_VALUE) {
+            System.out.println("Could not schedule flight: no flight numbers remain.");
+            return;
+        }
+        int flightNumber = (int) nextFlightNumber;
 
         System.out.println("Departure airports:");
         for (int i = 0; i < registeredAirports.size(); i++) {
@@ -161,23 +252,74 @@ public class AdminPanel {
         Airplane airplane = registeredAirplanes.get(
                 in.readInt("Choose airplane", 1, registeredAirplanes.size()) - 1);
 
-        int flightNumber = in.readInt("Flight number", 1, Integer.MAX_VALUE);
         LocalDateTime departureTime = readDateTime("Departure time");
         LocalDateTime arrivalTime = readDateTime("Arrival time");
+
+        Terminal departureTerminal = chooseDepartureTerminal(departureAirport);
+        if (departureTerminal == null) return;
+
+        Terminal.Gate departureGate = chooseAvailableGate(departureTerminal);
+        if (departureGate == null) return;
 
         try {
             Flight flight = new Flight.Builder()
                     .plane(airplane)
                     .route(departureAirport.airportLocation, arrivalAirport.airportLocation)
                     .times(departureTime, arrivalTime)
+                    .terminals(departureTerminal, null)
+                    .departureGateNumber(departureGate.gateNum)
                     .flightNumber(flightNumber)
                     .build();
             departureAirport.addFlight(flight);
+            departureGate.currentFlight = flight;
             System.out.println("Scheduled flight " + flightNumber + " from "
                     + departureAirport.iataCode + " to " + arrivalAirport.iataCode + ".");
         } catch (IllegalArgumentException e) {
             System.out.println("Could not schedule flight: " + e.getMessage());
         }
+    }
+
+    private Terminal chooseDepartureTerminal(Airport airport) {
+        List<Terminal> available = airport.terminals.stream()
+                .filter(terminal -> terminal.gates.stream()
+                        .anyMatch(gate -> gate.currentFlight == null))
+                .toList();
+
+        if (available.isEmpty()) {
+            System.out.println("No terminals have an available gate at this airport.");
+            return null;
+        }
+
+        System.out.println("Departure terminals with available gates:");
+        for (int i = 0; i < available.size(); i++) {
+            Terminal terminal = available.get(i);
+            long openGates = terminal.gates.stream()
+                    .filter(gate -> gate.currentFlight == null)
+                    .count();
+            System.out.println((i + 1) + ". Terminal " + terminal.terminalID
+                    + " (" + openGates + " gates available)");
+        }
+
+        return available.get(in.readInt(
+                "Choose departure terminal", 1, available.size()) - 1);
+    }
+
+    private Terminal.Gate chooseAvailableGate(Terminal terminal) {
+        List<Terminal.Gate> available = terminal.gates.stream()
+                .filter(gate -> gate.currentFlight == null)
+                .toList();
+
+        if (available.isEmpty()) {
+            System.out.println("No gates are available in this terminal.");
+            return null;
+        }
+
+        System.out.println("Available gates:");
+        for (int i = 0; i < available.size(); i++) {
+            System.out.println((i + 1) + ". Gate " + available.get(i).gateNum);
+        }
+
+        return available.get(in.readInt("Choose departure gate", 1, available.size()) - 1);
     }
 
     private void registerAirport() {
@@ -188,11 +330,19 @@ public class AdminPanel {
         double latitude = readCoordinate("Latitude", -90, 90);
         double longitude = readCoordinate("Longitude", -180, 180);
 
+        int terminalId = in.readPositiveInt("ID for first terminal");
+        int gateCount = in.readPositiveInt("Number of gates");
+        int runwayId = in.readPositiveInt("ID for first runway");
+        float runwayLength = readRunwayLength();
+
         try {
             Location location = new Location(city, latitude, longitude);
             Airport airport = new Airport(name, iataCode, location);
+            airport.addTerminal(new Terminal(terminalId, gateCount));
+            airport.addRunway(airport.new Runway(runwayId, runwayLength));
             airports.addAirport(airport);
-            System.out.println("Registered " + name + " (" + iataCode + ").");
+            System.out.println("Registered " + name + " (" + iataCode
+                    + ") with terminal " + terminalId + " and runway " + runwayId + ".");
         } catch (IllegalArgumentException e) {
             System.out.println("Could not register airport: " + e.getMessage());
         }
@@ -247,7 +397,7 @@ public class AdminPanel {
 
     private void addTerminal(Airport airport) {
         int id = in.readInt("Terminal ID", 1, Integer.MAX_VALUE);
-        int gateCount = in.readInt("Number of gates", 1, Integer.MAX_VALUE);
+        int gateCount = in.readPositiveInt("Number of gates");
 
         try {
             Terminal terminal = new Terminal(id, gateCount);
@@ -260,10 +410,10 @@ public class AdminPanel {
 
     private void addRunway(Airport airport) {
         int id = in.readInt("Runway ID", 1, Integer.MAX_VALUE);
-        double length = readCoordinate("Runway length (meters)", 0.01, Float.MAX_VALUE);
+        float length = readRunwayLength();
 
         try {
-            Airport.Runway runway = airport.new Runway(id, (float) length);
+            Airport.Runway runway = airport.new Runway(id, length);
             airport.addRunway(runway);
             System.out.println("Added runway " + id + " (" + length + " meters).");
         } catch (IllegalArgumentException e) {
@@ -325,18 +475,199 @@ public class AdminPanel {
     }
 
     //endregion
-
     //region Read/Write
 
     // Persistence
-    private AppData loadData() throws IOException { return null; } //placeholder
-    private void saveData(AppData data) throws IOException { }
+    private AppData loadData() throws IOException {
+        if (Files.notExists(appDataFile)) {
+            return new AppData(new ArrayList<>(), new ArrayList<>(), new ArrayList<>());
+        }
+
+        return JSON.readValue(appDataFile.toFile(), AppData.class);
+    }
+
+    private void saveData(AppData data) throws IOException {
+        Files.createDirectories(appDataFile.getParent());
+        JSON.writerWithDefaultPrettyPrinter()
+                .writeValue(appDataFile.toFile(), data);
+    }
+
+    /* Function that creates an AirportRegistry from the saved data to use for the program. */
+    private static AirportRegistry toAirportRegistry(AppData data) {
+        AirportRegistry registry = new AirportRegistry();
+        Map<String, Airport> airportsByIata = new HashMap<>();
+        Map<Integer, Airplane> airplanesById = new HashMap<>();
+
+        for (AirportData saved : data.airports()) {
+            Airport airport = new Airport(
+                    saved.name(),
+                    saved.iataCode(),
+                    new Location(saved.city(), saved.latitude(), saved.longitude()));
+
+            for (TerminalData terminal : saved.terminals()) {
+                airport.addTerminal(new Terminal(terminal.id(), terminal.gateCount()));
+            }
+
+            for (RunwayData runway : saved.runways()) {
+                airport.addRunway(airport.new Runway(runway.id(), runway.length()));
+            }
+
+            registry.addAirport(airport);
+            airportsByIata.put(airport.iataCode, airport);
+        }
+
+        for (AirplaneData saved : data.airplanes()) {
+            Airplane airplane = new Airplane(
+                    saved.id(), saved.name(), saved.rows(), saved.columns());
+
+            registry.addAirplane(airplane);
+            airplanesById.put(airplane.getId(), airplane);
+        }
+
+        for (FlightData saved : data.flights()) {
+            Airport departure = airportsByIata.get(saved.departureIata());
+            Airport arrival = airportsByIata.get(saved.arrivalIata());
+            Airplane airplane = airplanesById.get(saved.airplaneId());
+
+            if (departure == null || arrival == null || airplane == null) {
+                throw new IllegalStateException(
+                        "Flight " + saved.flightNumber()
+                                + " refers to an unknown airport or airplane");
+            }
+
+            if (saved.departureTerminalId() == null || saved.departureGateNumber() == null) {
+                throw new IllegalStateException(
+                        "Flight " + saved.flightNumber()
+                                + " must have a departure terminal and gate assignment");
+            }
+
+            Terminal departureTerminal = departure.terminals.stream()
+                    .filter(terminal -> terminal.terminalID == saved.departureTerminalId())
+                    .findFirst()
+                    .orElseThrow(() -> new IllegalStateException(
+                            "Flight " + saved.flightNumber()
+                                    + " refers to an unknown departure terminal"));
+
+            Terminal.Gate departureGate = departureTerminal.gates.stream()
+                    .filter(gate -> gate.gateNum == saved.departureGateNumber())
+                    .findFirst()
+                    .orElseThrow(() -> new IllegalStateException(
+                            "Flight " + saved.flightNumber()
+                                    + " refers to an unknown departure gate"));
+
+            Flight.FlightStatus status = saved.status() == null
+                    ? Flight.FlightStatus.SCHEDULED
+                    : Flight.FlightStatus.valueOf(saved.status());
+
+            if (holdsDepartureGate(status) && departureGate.currentFlight != null) {
+                throw new IllegalStateException(
+                        "Departure gate is assigned to multiple flights at " + departure.iataCode);
+            }
+
+            Flight flight = new Flight.Builder()
+                    .plane(airplane)
+                    .route(departure.airportLocation, arrival.airportLocation)
+                    .times(
+                            LocalDateTime.parse(saved.departureTime()),
+                            LocalDateTime.parse(saved.arrivalTime()))
+                    .terminals(departureTerminal, null)
+                    .departureGateNumber(saved.departureGateNumber())
+                    .flightNumber(saved.flightNumber())
+                    .build();
+            flight.setStatus(status);
+
+            departure.addFlight(flight);
+            if (holdsDepartureGate(status)) {
+                departureGate.currentFlight = flight;
+            }
+        }
+
+        return registry;
+    }
+
+    public static AirportRegistry loadAirportRegistry(Path file) throws IOException {
+        AppData data = JSON.readValue(file.toFile(), AppData.class);
+        return toAirportRegistry(data);
+    }
 
     public record AppData(
             List<AirportData> airports,
             List<AirplaneData> airplanes,
             List<FlightData> flights
     ) {}
+
+    private AppData toAppData() {
+        List<Airport> registeredAirports = airports.getAirports();
+
+        List<AirportData> airportData = registeredAirports.stream()
+                .map(airport -> new AirportData(
+                        airport.airportName,
+                        airport.iataCode,
+                        airport.airportLocation.name,
+                        airport.airportLocation.coordinates.latitude(),
+                        airport.airportLocation.coordinates.longitude(),
+                        airport.terminals.stream()
+                                .map(terminal ->
+                                        new TerminalData(terminal.terminalID, terminal.gates.size()))
+                                .toList(),
+                        airport.runways.stream()
+                                .map(runway ->
+                                        new RunwayData(runway.getId(), runway.getLength()))
+                                .toList()))
+                .toList();
+
+        List<AirplaneData> airplaneData = airports.getAirplanes().stream()
+                .map(airplane -> new AirplaneData(
+                        airplane.getId(),
+                        airplane.planeName,
+                        airplane.rows,
+                        airplane.cols))
+                .toList();
+
+        List<FlightData> flightData = registeredAirports.stream()
+                .flatMap(airport -> airport.listFlights().stream()
+                        .map(flight -> toFlightData(registeredAirports, flight)))
+                .toList();
+
+        return new AppData(airportData, airplaneData, flightData);
+    }
+
+
+
+    private String findAirportIata(List<Airport> airports, Location location) {
+        return airports.stream()
+                .filter(airport -> airport.airportLocation == location)
+                .map(airport -> airport.iataCode)
+                .findFirst()
+                .orElseThrow(() -> new IllegalStateException(
+                        "No registered airport matches flight location " + location.name));
+    }
+
+    private static boolean holdsDepartureGate(Flight.FlightStatus status) {
+        return status == Flight.FlightStatus.SCHEDULED
+                || status == Flight.FlightStatus.DELAYED
+                || status == Flight.FlightStatus.BOARDING;
+    }
+
+    private FlightData toFlightData(List<Airport> registeredAirports, Flight flight) {
+        if (flight.departureTerminal == null || flight.departureGateNumber == null) {
+            throw new IllegalStateException(
+                    "Flight " + flight.flightNumber
+                            + " must have a departure terminal and gate assignment before saving");
+        }
+
+        return new FlightData(
+                flight.flightNumber,
+                findAirportIata(registeredAirports, flight.departureLocation),
+                findAirportIata(registeredAirports, flight.arrivalLocation),
+                flight.plane.getId(),
+                flight.departureTime.toString(),
+                flight.arrivalTime.toString(),
+                flight.departureTerminal.terminalID,
+                flight.departureGateNumber,
+                flight.status.name());
+    }
+
 
     public record AirportData(
             String name,
@@ -356,23 +687,15 @@ public class AdminPanel {
             String arrivalIata,
             int airplaneId,
             String departureTime,
-            String arrivalTime
+            String arrivalTime,
+            Integer departureTerminalId,
+            Integer departureGateNumber,
+            String status
     ) {}
 
     public record TerminalData(int id, int gateCount) {}
     public record RunwayData(int id, float length) {}
 
-    public List<FlightData> loadFlights() throws IOException {
-        if (Files.notExists(FLIGHTS_FILE)) {
-            return new ArrayList<>();
-        }
-        return JSON.readValue(FLIGHTS_FILE.toFile(), new TypeReference<>() {});
-    }
-
-    public void saveFlights(List<FlightData> flights) throws IOException {
-        Files.createDirectories(FLIGHTS_FILE.getParent());
-        JSON.writerWithDefaultPrettyPrinter().writeValue(FLIGHTS_FILE.toFile(), flights);
-    }
 
     //endregion
 

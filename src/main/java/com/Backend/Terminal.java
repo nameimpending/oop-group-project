@@ -19,8 +19,12 @@ public class Terminal {
             waitingRoom.add(passenger);
         }
         void startBoarding() {
-            for (PassengerId passenger : waitingRoom ) {
-                currentFlight.plane.boardPassenger(passenger);
+            for (PassengerId passenger : waitingRoom) {
+                try {
+                    currentFlight.plane.boardPassenger(passenger);
+                } catch (IllegalStateException | IllegalArgumentException e) {
+                    System.out.println("Could not board passenger " + passenger + ": " + e.getMessage());
+                }
             }
         }
         public Gate(int num) {
