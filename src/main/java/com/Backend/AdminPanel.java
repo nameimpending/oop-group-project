@@ -85,7 +85,7 @@ public class AdminPanel {
     }
 
     private double readCoordinate(String prompt, double min, double max) {
-        String input = readRequiredText(prompt);
+        String input = readRequiredText(prompt + " (" + min + " to " + max + ")");
         final double coordinate;
         try {
             coordinate = Double.parseDouble(input);
@@ -201,8 +201,8 @@ public class AdminPanel {
     private void registerPlane() {
         int id = in.readInt("Airplane ID", 1, Integer.MAX_VALUE);
         String name = readRequiredText("Airplane name");
-        int rows = in.readInt("Number of rows", 1, Integer.MAX_VALUE);
-        int columns = in.readInt("Seats per row", 1, Integer.MAX_VALUE);
+        int rows = in.readInt("Number of rows", 1, 60);
+        int columns = in.readInt("Seats per row", 1, 10);
 
         try {
             Airplane airplane = new Airplane(id, name, rows, columns);
@@ -260,7 +260,7 @@ public class AdminPanel {
 
     private void addRunway(Airport airport) {
         int id = in.readInt("Runway ID", 1, Integer.MAX_VALUE);
-        double length = readCoordinate("Runway length (meters)", 0.01, Double.MAX_VALUE);
+        double length = readCoordinate("Runway length (meters)", 0.01, Float.MAX_VALUE);
 
         try {
             Airport.Runway runway = airport.new Runway(id, (float) length);
@@ -335,31 +335,32 @@ public class AdminPanel {
     public record AppData(
             List<AirportData> airports,
             List<AirplaneData> airplanes,
-            List<TerminalData> terminals,
             List<FlightData> flights
     ) {}
 
+    public record AirportData(
+            String name,
+            String iataCode,
+            String city,
+            double latitude,
+            double longitude,
+            List<TerminalData> terminals,
+            List<RunwayData> runways
+    ) {}
+
+    public record AirplaneData(int id, String name, int rows, int columns) {}
+
     public record FlightData(
             int flightNumber,
-            String departure,
-            String arrival,
+            String departureIata,
+            String arrivalIata,
+            int airplaneId,
             String departureTime,
             String arrivalTime
     ) {}
 
-    //TODO: Fill in data
-
-    public record AirportData(
-
-    ) {}
-
-    public record AirplaneData(
-
-    ) {}
-
-    public record TerminalData(
-
-    ) {}
+    public record TerminalData(int id, int gateCount) {}
+    public record RunwayData(int id, float length) {}
 
     public List<FlightData> loadFlights() throws IOException {
         if (Files.notExists(FLIGHTS_FILE)) {
