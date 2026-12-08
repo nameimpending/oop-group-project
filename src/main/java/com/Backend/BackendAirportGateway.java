@@ -1,11 +1,11 @@
 package com.Backend;
 
-import com.Front.service.AirportGateway;
-
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.Arrays;
 import java.util.List;
+
+import com.Front.service.AirportGateway;
 
 /* The Adapter for the AirportGateway that implements the functions outlined there. */
 
@@ -23,12 +23,15 @@ public final class BackendAirportGateway implements AirportGateway {
     public List<Flight> searchFlights(String from, String to, LocalDate day) {
         return airports.getAirports().stream()
                 .flatMap(airport -> airport.listFlights().stream())
-                .filter(flight ->
-                        flight.departureLocation.name.equalsIgnoreCase(from)
-                                && flight.arrivalLocation.name.equalsIgnoreCase(to)
-                                && flight.departureTime.toLocalDate().equals(day)
-                                && flight.status != Flight.FlightStatus.CANCELLED)
+                .filter(flight -> matches(from, flight.departureLocation.name)
+                        && matches(to, flight.arrivalLocation.name)
+                        && (day == null || flight.departureTime.toLocalDate().equals(day))
+                        && flight.status != Flight.FlightStatus.CANCELLED)
                 .toList();
+    }
+
+    private static boolean matches(String filter, String actual) {
+        return filter == null || filter.isBlank() || actual.equalsIgnoreCase(filter.trim());
     }
 
     @Override
@@ -52,6 +55,9 @@ public final class BackendAirportGateway implements AirportGateway {
 
     @Override
     public void reserveSeat(Flight flight, Airplane.Seat seat, PassengerId traveler) {
+        if (seat.reserved || seat.occupied) {
+            throw new IllegalStateException("Seat " + seat.getString() + " is already taken");
+        }
         seat.reserved = true;
         seat.inSeat = traveler;
     }
@@ -110,7 +116,7 @@ public final class BackendAirportGateway implements AirportGateway {
     @Override
     public String describeSeat(Airplane.Seat seat) {
         if (seat == null) {
-            throw new IllegalArgumentException("Flight cannot be null");
+            throw new IllegalArgumentException("Seat cannot be null");
         }
 
         String position = seat.getString();

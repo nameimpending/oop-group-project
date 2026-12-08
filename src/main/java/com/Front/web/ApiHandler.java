@@ -1,11 +1,30 @@
 package com.Front.web;
 
-import com.Backend.Airplane.Seat;   // change to com.Backend.Seat once it is a top-level type
+import java.io.IOException;   // change to com.Backend.Seat once it is a top-level type
+import java.io.OutputStream;
+import java.math.BigDecimal;
+import java.net.URLDecoder;
+import java.nio.charset.StandardCharsets;
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.IdentityHashMap;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+import com.Backend.Airplane.Seat;
 import com.Backend.Flight;
 import com.Front.model.ModelExceptions;
 import com.Front.model.Passenger;
 import com.Front.model.Ticket;
-import com.Front.service.*;
+import com.Front.service.AccountManager;
+import com.Front.service.AirportGateway;
+import com.Front.service.BookingService;
+import com.Front.service.CheckInService;
+import com.Front.service.ServiceExceptions;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -13,14 +32,6 @@ import com.google.gson.JsonParseException;
 import com.google.gson.JsonParser;
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpHandler;
-import java.io.IOException;
-import java.io.OutputStream;
-import java.math.BigDecimal;
-import java.net.URLDecoder;
-import java.nio.charset.StandardCharsets;
-import java.time.LocalDate;
-import java.time.format.DateTimeParseException;
-import java.util.*;
 
 /**
  * The JSON API the website calls. It adds no rules of its own: every action goes through the same
@@ -231,8 +242,10 @@ public class ApiHandler implements HttpHandler {
             status = e.status; payload = obj("error", e.getMessage());
         } catch (ModelExceptions.ModelException | ServiceExceptions.ServiceException e) {
             status = 400; payload = obj("error", e.getMessage());          // messages are written for the user
-        } catch (JsonParseException | IllegalStateException e) {
+        } catch (JsonParseException e) {
             status = 400; payload = obj("error", "Bad request");
+        } catch (IllegalStateException | IllegalArgumentException e) {
+            status = 409; payload = obj("error", e.getMessage());          // backend rule broken
         } catch (UnsupportedOperationException e) {
             status = 503; payload = obj("error", e.getMessage());          // e.g. "Backend not connected yet"
         } catch (Exception e) {
@@ -248,6 +261,11 @@ public class ApiHandler implements HttpHandler {
     /** Empty body = empty object. Capped at 10 KB since every legitimate request is tiny. */
     private static JsonObject readBody(HttpExchange ex) throws IOException {
         String text = new String(ex.getRequestBody().readNBytes(10_000), StandardCharsets.UTF_8);
-        return text.isBlank() ? new JsonObject() : JsonParser.parseString(text).getAsJsonObject();
+        if (text.isBlank()) return new JsonObject();
+        try {
+            return JsonParser.parseString(text).getAsJsonObject();
+        } catch (IllegalStateException e) {
+            throw new HttpError(400, "Bad request");
+        }
     }
 }

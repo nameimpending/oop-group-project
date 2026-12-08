@@ -39,6 +39,6 @@ a.btn { display: inline-block; text-decoration: none; }
 :is(.btn, .seat, a, input):focus-visible { outline: 2px solid var(--purple); outline-offset: 2px; }
 
 /* ---- seat picker ---- */
-.seats { display: flex; flex-wrap: wrap; gap: .4rem; margin: .8rem 0; }
-.seat { min-width: 3.2rem; height: 2.2rem; border: 1px solid var(--purple); background: var(--bg); color: var(--purple); cursor: pointer; }
+.seats { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: .4rem; margin: .8rem 0; max-height: 22rem; overflow-y: auto; }
+.seat { padding: .4rem .6rem; text-align: left; border: 1px solid var(--purple); background: var(--bg); color: var(--purple); cursor: pointer; }
 .seat.sel { background: var(--purple); color: var(--on-purple); }
