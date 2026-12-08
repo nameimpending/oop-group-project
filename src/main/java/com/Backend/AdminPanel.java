@@ -30,10 +30,23 @@ public class AdminPanel {
     private final Path appDataFile;
     private boolean running;
 
+    /**
+     * Creates an admin panel using the default airport data file.
+     *
+     * @param airports registry managed by the panel
+     * @param in source of interactive input
+     */
     public AdminPanel(AirportRegistry airports, InputReader in) {
         this(airports, in, APP_DATA_FILE);
     }
 
+    /**
+     * Creates an admin panel using a specified airport data file.
+     *
+     * @param airports registry managed by the panel
+     * @param in source of interactive input
+     * @param appDataFile file used to save panel data
+     */
     AdminPanel(AirportRegistry airports, InputReader in, Path appDataFile) {
         this.airports = airports;
         this.in = in;
@@ -42,6 +55,9 @@ public class AdminPanel {
 
     //region User Input/choice handling
 
+    /**
+     * Displays the menu and handles user choices until the user exits or closes input.
+     */
     public void run() {
         running = true;
         while(running) {
@@ -57,6 +73,9 @@ public class AdminPanel {
     }
 
 
+    /**
+     * Prints the available admin panel actions.
+     */
     private void printMenu() {
         System.out.println();
         System.out.println("1. Schedule flight");
@@ -69,6 +88,12 @@ public class AdminPanel {
         System.out.println("8. Takeoff flight");
         System.out.println("9. Exit");
     }
+    /**
+     * Executes the selected menu action.
+     *
+     * @param choice menu option from 1 through 9
+     * @throws UiExceptions.InvalidInputException if the choice is outside the menu
+     */
     private void handleChoice(int choice) {
         switch (choice) {
             case 1 -> scheduleFlight();
@@ -84,6 +109,13 @@ public class AdminPanel {
         }
     }
     // Input helpers
+    /**
+     * Reads nonblank text from the user.
+     *
+     * @param prompt prompt displayed to the user
+     * @return trimmed input text
+     * @throws UiExceptions.InvalidInputException if the input is blank
+     */
     private String readRequiredText(String prompt) {
         String value = in.readLine(prompt);
         if (value.isBlank()) {
@@ -92,6 +124,15 @@ public class AdminPanel {
         return value;
     }
 
+    /**
+     * Reads a finite coordinate within the inclusive range.
+     *
+     * @param prompt coordinate prompt
+     * @param min minimum accepted value
+     * @param max maximum accepted value
+     * @return parsed coordinate
+     * @throws UiExceptions.InvalidInputException if the input is not a finite number in range
+     */
     private double readCoordinate(String prompt, double min, double max) {
         String input = readRequiredText(prompt + " (" + min + " to " + max + ")");
         final double coordinate;
@@ -109,6 +150,12 @@ public class AdminPanel {
         return coordinate;
     }
 
+    /**
+     * Reads a positive finite runway length in meters.
+     *
+     * @return parsed runway length
+     * @throws UiExceptions.InvalidInputException if the input is not a positive finite number
+     */
     private float readRunwayLength() {
         String input = readRequiredText("Runway length (meters)");
         final float length;
@@ -124,6 +171,13 @@ public class AdminPanel {
         return length;
     }
 
+    /**
+     * Reads a local date and time in ISO {@code yyyy-MM-ddTHH:mm} form.
+     *
+     * @param prompt prompt displayed to the user
+     * @return parsed local date and time
+     * @throws UiExceptions.InvalidInputException if the input cannot be parsed
+     */
     private LocalDateTime readDateTime(String prompt) {
         String input = readRequiredText(prompt + " (yyyy-mm-ddTHH:mm)");
         try {
@@ -133,6 +187,12 @@ public class AdminPanel {
         }
     }
 
+    /**
+     * Reads a menu choice from 1 through 9.
+     *
+     * @return selected menu option
+     * @throws UiExceptions.InvalidInputException if the input is outside the allowed range
+     */
     private int readChoice() {
         return in.readInt("Choose", 1, 9);
     }
@@ -140,6 +200,9 @@ public class AdminPanel {
     //endregion
     //region Admin Functions
 
+    /**
+     * Saves the current registry and reports success or an I/O failure to the user.
+     */
     private void saveCurrentData() {
         try {
             saveData(toAppData());
@@ -149,6 +212,10 @@ public class AdminPanel {
         }
     }
 
+    /**
+     * Prompts for a scheduled flight, attempts boarding, and attempts takeoff.
+     * Reports flight or runway failures to the user.
+     */
     private void takeoffFlight() {
         List<Flight> scheduledFlights = airports.getAirports().stream()
                 .flatMap(airport -> airport.listFlights().stream())
@@ -202,6 +269,10 @@ public class AdminPanel {
         }
     }
 
+    /**
+     * Prompts for route, airplane, times, terminal, and gate, then registers a flight
+     * with the next available sequential flight number.
+     */
     private void scheduleFlight() {
         List<Airport> registeredAirports = airports.getAirports();
         List<Airplane> registeredAirplanes = airports.getAirplanes();
@@ -279,6 +350,12 @@ public class AdminPanel {
         }
     }
 
+    /**
+     * Prompts for a terminal with at least one unassigned gate.
+     *
+     * @param airport airport whose terminals are considered
+     * @return selected terminal, or {@code null} if none has an available gate
+     */
     private Terminal chooseDepartureTerminal(Airport airport) {
         List<Terminal> available = airport.terminals.stream()
                 .filter(terminal -> terminal.gates.stream()
@@ -304,6 +381,12 @@ public class AdminPanel {
                 "Choose departure terminal", 1, available.size()) - 1);
     }
 
+    /**
+     * Prompts for an unassigned gate in a terminal.
+     *
+     * @param terminal terminal whose gates are considered
+     * @return selected gate, or {@code null} if none is available
+     */
     private Terminal.Gate chooseAvailableGate(Terminal terminal) {
         List<Terminal.Gate> available = terminal.gates.stream()
                 .filter(gate -> gate.currentFlight == null)
@@ -322,6 +405,10 @@ public class AdminPanel {
         return available.get(in.readInt("Choose departure gate", 1, available.size()) - 1);
     }
 
+    /**
+     * Reads airport details and registers an airport with its first terminal and runway.
+     * Validation failures are reported to the user.
+     */
     private void registerAirport() {
         String name = readRequiredText("Airport name");
         String iataCode = readRequiredText("IATA code").toUpperCase();
@@ -339,7 +426,7 @@ public class AdminPanel {
             Location location = new Location(city, latitude, longitude);
             Airport airport = new Airport(name, iataCode, location);
             airport.addTerminal(new Terminal(terminalId, gateCount));
-            airport.addRunway(airport.new Runway(runwayId, runwayLength));
+            airport.addRunway(new Airport.Runway(runwayId, runwayLength));
             airports.addAirport(airport);
             System.out.println("Registered " + name + " (" + iataCode
                     + ") with terminal " + terminalId + " and runway " + runwayId + ".");
@@ -348,6 +435,10 @@ public class AdminPanel {
         }
     }
 
+    /**
+     * Reads airplane details and adds the airplane to the registry.
+     * Validation failures are reported to the user.
+     */
     private void registerPlane() {
         int id = in.readInt("Airplane ID", 1, Integer.MAX_VALUE);
         String name = readRequiredText("Airplane name");
@@ -362,6 +453,9 @@ public class AdminPanel {
             System.out.println("Could not register airplane: " + e.getMessage());
         }
     }
+    /**
+     * Prompts for a registered airport and allows adding terminals or runways.
+     */
     private void editAirport() {
         List<Airport> registeredAirports = airports.getAirports();
         if (registeredAirports.isEmpty()) {
@@ -395,6 +489,11 @@ public class AdminPanel {
         }
     }
 
+    /**
+     * Reads terminal details and adds the terminal to an airport.
+     *
+     * @param airport airport receiving the terminal
+     */
     private void addTerminal(Airport airport) {
         int id = in.readInt("Terminal ID", 1, Integer.MAX_VALUE);
         int gateCount = in.readPositiveInt("Number of gates");
@@ -408,12 +507,17 @@ public class AdminPanel {
         }
     }
 
+    /**
+     * Reads runway details and adds the runway to an airport.
+     *
+     * @param airport airport receiving the runway
+     */
     private void addRunway(Airport airport) {
         int id = in.readInt("Runway ID", 1, Integer.MAX_VALUE);
         float length = readRunwayLength();
 
         try {
-            Airport.Runway runway = airport.new Runway(id, length);
+            Airport.Runway runway = new Airport.Runway(id, length);
             airport.addRunway(runway);
             System.out.println("Added runway " + id + " (" + length + " meters).");
         } catch (IllegalArgumentException e) {
@@ -421,6 +525,9 @@ public class AdminPanel {
         }
     }
 
+    /**
+     * Prints flight details for all registered airports.
+     */
     private void listFlights() {
         List<Airport> registeredAirports = airports.getAirports();
 
@@ -455,6 +562,9 @@ public class AdminPanel {
         }
     }
 
+    /**
+     * Prints names, IATA codes, cities, and coordinates for registered airports.
+     */
     private void listAirports() {
         List<Airport> registeredAirports = airports.getAirports();
         if (registeredAirports.isEmpty()) {
@@ -478,6 +588,12 @@ public class AdminPanel {
     //region Read/Write
 
     // Persistence
+    /**
+     * Loads saved registry data, returning empty collections if the file does not exist.
+     *
+     * @return data loaded from the configured file
+     * @throws IOException if the file exists but cannot be read or parsed
+     */
     private AppData loadData() throws IOException {
         if (Files.notExists(appDataFile)) {
             return new AppData(new ArrayList<>(), new ArrayList<>(), new ArrayList<>());
@@ -486,13 +602,26 @@ public class AdminPanel {
         return JSON.readValue(appDataFile.toFile(), AppData.class);
     }
 
+    /**
+     * Writes registry data as formatted JSON to the configured data file.
+     *
+     * @param data data to save
+     * @throws IOException if the directory cannot be created or the data cannot be written
+     */
     private void saveData(AppData data) throws IOException {
         Files.createDirectories(appDataFile.getParent());
         JSON.writerWithDefaultPrettyPrinter()
                 .writeValue(appDataFile.toFile(), data);
     }
 
-    /* Function that creates an AirportRegistry from the saved data to use for the program. */
+    /**
+     * Reconstructs an airport registry from persisted data.
+     *
+     * @param data persisted registry data
+     * @return reconstructed registry
+     * @throws IllegalStateException if a flight refers to missing entities, terminals, gates,
+     *                                or a gate already held by another active flight
+     */
     private static AirportRegistry toAirportRegistry(AppData data) {
         AirportRegistry registry = new AirportRegistry();
         Map<String, Airport> airportsByIata = new HashMap<>();
@@ -509,7 +638,7 @@ public class AdminPanel {
             }
 
             for (RunwayData runway : saved.runways()) {
-                airport.addRunway(airport.new Runway(runway.id(), runway.length()));
+                airport.addRunway(new Airport.Runway(runway.id(), runway.length()));
             }
 
             registry.addAirport(airport);
@@ -585,17 +714,40 @@ public class AdminPanel {
         return registry;
     }
 
+    /**
+     * Loads a registry from a JSON data file.
+     *
+     * @param file path to the saved data
+     * @return reconstructed airport registry
+     * @throws IOException if the file cannot be read or parsed
+     * @throws IllegalStateException if persisted flight references are inconsistent
+     * @throws IllegalArgumentException if a persisted flight status is not recognized
+     */
     public static AirportRegistry loadAirportRegistry(Path file) throws IOException {
         AppData data = JSON.readValue(file.toFile(), AppData.class);
         return toAirportRegistry(data);
     }
 
+    /**
+     * A record that holds all other Data types inside of the app to be used for saving.
+     *
+     * @param airports serialized airports
+     * @param airplanes serialized airplanes
+     * @param flights serialized flights
+     */
     public record AppData(
             List<AirportData> airports,
             List<AirplaneData> airplanes,
             List<FlightData> flights
     ) {}
 
+    /**
+     * Converts the current registry into persistence records.
+     *
+     * @return data representing the current registry
+     * @throws IllegalStateException if a flight lacks a saved departure assignment or
+     *                               refers to an unregistered location
+     */
     private AppData toAppData() {
         List<Airport> registeredAirports = airports.getAirports();
 
@@ -632,8 +784,14 @@ public class AdminPanel {
         return new AppData(airportData, airplaneData, flightData);
     }
 
-
-
+    /**
+     * Finds the registered airport whose location is the same object as the supplied location.
+     *
+     * @param airports airports to search
+     * @param location location reference to match
+     * @return matching airport's IATA code
+     * @throws IllegalStateException if no airport has that location reference
+     */
     private String findAirportIata(List<Airport> airports, Location location) {
         return airports.stream()
                 .filter(airport -> airport.airportLocation == location)
@@ -643,12 +801,26 @@ public class AdminPanel {
                         "No registered airport matches flight location " + location.name));
     }
 
+    /**
+     * Determines whether a flight status keeps its departure gate assigned.
+     *
+     * @param status flight status to check
+     * @return {@code true} for scheduled, delayed, or boarding flights
+     */
     private static boolean holdsDepartureGate(Flight.FlightStatus status) {
         return status == Flight.FlightStatus.SCHEDULED
                 || status == Flight.FlightStatus.DELAYED
                 || status == Flight.FlightStatus.BOARDING;
     }
 
+    /**
+     * Converts a flight to its persistence representation.
+     *
+     * @param registeredAirports airports used to resolve the flight route
+     * @param flight flight to convert
+     * @return persisted flight data
+     * @throws IllegalStateException if the flight lacks a departure terminal or gate
+     */
     private FlightData toFlightData(List<Airport> registeredAirports, Flight flight) {
         if (flight.departureTerminal == null || flight.departureGateNumber == null) {
             throw new IllegalStateException(
@@ -669,6 +841,17 @@ public class AdminPanel {
     }
 
 
+    /**
+     * A record that holds info on an airport, used for the saving function.
+     *
+     * @param name airport name
+     * @param iataCode three-letter IATA code
+     * @param city airport city
+     * @param latitude latitude in degrees
+     * @param longitude longitude in degrees
+     * @param terminals terminal records
+     * @param runways runway records
+     */
     public record AirportData(
             String name,
             String iataCode,
@@ -679,8 +862,29 @@ public class AdminPanel {
             List<RunwayData> runways
     ) {}
 
+    /**
+     * A record that holds info on an airplane, used for the saving function.
+     *
+     * @param id airplane identifier
+     * @param name airplane name
+     * @param rows seat rows
+     * @param columns seats per row
+     */
     public record AirplaneData(int id, String name, int rows, int columns) {}
 
+    /**
+     * A record that holds info on a flight, used for the saving function.
+     *
+     * @param flightNumber flight number
+     * @param departureIata departure airport code
+     * @param arrivalIata arrival airport code
+     * @param airplaneId assigned airplane identifier
+     * @param departureTime departure date and time in ISO format
+     * @param arrivalTime arrival date and time in ISO format
+     * @param departureTerminalId assigned departure terminal identifier
+     * @param departureGateNumber assigned departure gate number
+     * @param status flight status name
+     */
     public record FlightData(
             int flightNumber,
             String departureIata,
@@ -693,7 +897,19 @@ public class AdminPanel {
             String status
     ) {}
 
+    /**
+     * A record that holds info on a terminal, used for the saving function.
+     *
+     * @param id terminal identifier
+     * @param gateCount number of gates
+     */
     public record TerminalData(int id, int gateCount) {}
+    /**
+     * A record that holds info on the runway functions inside of terminals. Used for saving functionality.
+     *
+     * @param id runway identifier
+     * @param length runway length in meters
+     */
     public record RunwayData(int id, float length) {}
 
 

@@ -97,7 +97,7 @@ class AdminPanelTest {
                 new Location("Arrival City", 30.0, 40.0));
         Terminal terminal = new Terminal(1, 1);
         departure.addTerminal(terminal);
-        departure.addRunway(departure.new Runway(1, 3000));
+        departure.addRunway(new Airport.Runway(1, 3000));
         registry.addAirport(departure);
         registry.addAirport(arrival);
 

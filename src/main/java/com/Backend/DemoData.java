@@ -3,15 +3,20 @@ package com.Backend;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
-
-
-//temp file delete it whenever
-
-
-
+/** This is a temporary file used for testing purposes if a JSON file is not able to be loaded. */
 public final class DemoData {
+    /**
+     * Prevents construction of this utility class.
+     */
     private DemoData() {}
 
+    /**
+     * Populates an empty registry with the built-in demonstration airports, airplanes, and flights.
+     * Leaves a registry containing at least one airport unchanged.
+     *
+     * @param registry registry to populate
+     * @throws NullPointerException if {@code registry} is {@code null}
+     */
     public static void load(AirportRegistry registry) {
         if (!registry.getAirports().isEmpty()) {
             return;
@@ -58,17 +63,44 @@ public final class DemoData {
                 6, "Plane-106", 10, 4, 0);
     }
 
+    /**
+     * Creates a demonstration airport with terminals and a runway.
+     *
+     * @param name airport name
+     * @param iata three-letter airport code
+     * @param city location name
+     * @param lat latitude in degrees
+     * @param lon longitude in degrees
+     * @param terminalCount number of terminals to create
+     * @param gatesPerTerminal number of gates in each terminal
+     * @return the configured airport
+     */
     private static Airport airport(String name, String iata, String city,
                                    double lat, double lon, int terminalCount, int gatesPerTerminal) {
         Airport airport = new Airport(name, iata, new Location(city, lat, lon));
         for (int t = 1; t <= terminalCount; t++) {
             airport.addTerminal(new Terminal(t, gatesPerTerminal));
         }
-        Airport.Runway runway = airport.new Runway(1, 3000f);
+        Airport.Runway runway = new Airport.Runway(1, 3000f);
         airport.addRunway(runway);
         return airport;
     }
 
+    /**
+     * Adds a demonstration airplane and flight to the registry and assigns a departure gate.
+     *
+     * @param registry registry receiving the airplane
+     * @param dep departure airport
+     * @param arr arrival airport
+     * @param flightNumber flight number
+     * @param departs departure date and time
+     * @param arrives arrival date and time
+     * @param planeId airplane identifier
+     * @param planeName airplane name
+     * @param rows airplane seat rows
+     * @param cols seats per row
+     * @param gateIndex zero-based index of the departure gate
+     */
     private static void schedule(AirportRegistry registry, Airport dep, Airport arr,
                                  int flightNumber, LocalDateTime departs, LocalDateTime arrives,
                                  int planeId, String planeName, int rows, int cols, int gateIndex) {
