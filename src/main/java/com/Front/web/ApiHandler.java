@@ -34,9 +34,13 @@ import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpHandler;
 
 /**
- * The JSON API the website calls. It adds no rules of its own: every action goes through the same
- * services the console menu uses, so both front ends behave identically.
- * To add an endpoint: write one method below and register it in the constructor.
+ * HTTP JSON API handler for web requests under {@code /api/}[cite: 16, 19].
+ *
+ * <p>Translates HTTP requests into calls on {@link AccountManager},
+ * {@link BookingService}, {@link CheckInService}, and {@link AirportGateway}[cite: 16].
+ * Maintains in-memory session cookies via {@link SessionStore}, transient flight ID
+ * mappings ({@code flightsById} / {@code idsByFlight}), and a set of checked-in
+ * confirmation codes[cite: 16, 17].
  */
 public class ApiHandler implements HttpHandler {
     private static final Gson GSON = new Gson();
@@ -130,6 +134,12 @@ public class ApiHandler implements HttpHandler {
         return view(p);
     }
 
+    /**
+     * Searches flights by origin, destination, and optional date[cite: 16].
+     *
+     * <p>A blank {@code date} query parameter is parsed as {@code null} so the
+     * gateway can treat it as an unfiltered date search[cite: 11, 16].
+     */
     private Object flights(Request r) {
         List<Flight> found = gateway.searchFlights(r.param("from"), r.param("to"), parseDate(r.param("date")));
         return found.stream().map(f -> obj("id", idOf(f), "description", gateway.describeFlight(f))).toList();
@@ -143,6 +153,14 @@ public class ApiHandler implements HttpHandler {
         return obj("flight", gateway.describeFlight(f), "seats", seats);
     }
 
+    /**
+     * Books a currently available seat matching {@code seat} for the authenticated
+     * passenger on {@code flightId}[cite: 16, 23].
+     *
+     * @throws HttpError with status {@code 401} if not logged in, {@code 404} if
+     *         {@code flightId} is unknown, or {@code 409} if the seat is already
+     *         taken or unavailable[cite: 16]
+     */
     private Object book(Request r) {
         Passenger p = r.requireUser();
         Flight f = flightFor(r.field("flightId"));
@@ -158,7 +176,11 @@ public class ApiHandler implements HttpHandler {
                 "paid", t.pricePaid().toPlainString(),
                 "checkedIn", checkedIn.contains(t.confirmationCode()))).toList();
     }
-
+    
+    /**
+     * Cancels a ticket owned by the authenticated passenger and returns the refund
+     * formatted as a plain decimal string[cite: 16, 23].
+     */
     private Object cancel(Request r) {
         Passenger p = r.requireUser();
         BigDecimal refund = booking.cancel(p, ticketOf(p, r.field("code")));
@@ -228,7 +250,19 @@ public class ApiHandler implements HttpHandler {
         return map;
     }
 
-    // ---- request plumbing ----
+    /**
+     * Parses the incoming HTTP request, dispatches to a registered route, serializes
+     * the result as JSON, and maps domain or protocol errors to HTTP status codes[cite: 16].
+     *
+     * <p>Expected status mappings: {@code 401} for missing/invalid auth, {@code 400}
+     * for malformed JSON or model/service rule violations, {@code 409} for backend
+     * state/argument conflicts ({@link IllegalStateException} /
+     * {@link IllegalArgumentException}), {@code 503} for unimplemented gateway
+     * operations, and {@code 500} for unexpected exceptions[cite: 16, 25].
+     *
+     * @param ex the active HTTP exchange
+     * @throws IOException if reading the request body or writing the response fails[cite: 16]
+     */
 
     @Override
     public void handle(HttpExchange ex) throws IOException {

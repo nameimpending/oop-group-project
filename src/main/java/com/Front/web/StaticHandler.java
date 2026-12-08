@@ -1,14 +1,19 @@
 package com.Front.web;
 
-import com.sun.net.httpserver.HttpExchange;
-import com.sun.net.httpserver.HttpHandler;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.Map;
 
-/** Serves html, css and js from a classpath folder (src/main/resources/web). Nothing else is ever served. */
+import com.sun.net.httpserver.HttpExchange;
+import com.sun.net.httpserver.HttpHandler;
+
+/**
+ * Serves static front-end assets ({@code .html}, {@code .css}, {@code .js}) from
+ * a classpath directory while blocking directory traversal and unlisted file types
+ * with {@code 404 Not Found}[cite: 18].
+ */
 class StaticHandler implements HttpHandler {
     // The allow-list: a file type missing here gets a 404, so no stray file can leak.
     private static final Map<String, String> TYPES = Map.of(

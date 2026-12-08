@@ -8,7 +8,9 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 import com.Backend.PassengerId;   
 
-/** A customer. Holds money and purchased tickets; login details live in Account, not here. */
+/**
+ * Customer account entity holding balance and issued {@link Ticket} records[cite: 14, 15].
+ */
 public class Passenger {
     private static final AtomicInteger NEXT_ID = new AtomicInteger(1); // auto-ID source
 
@@ -31,12 +33,23 @@ public class Passenger {
     /** Read-only view so outside code must go through addTicket(). */
     public List<Ticket> getTickets() { return Collections.unmodifiableList(tickets); }
 
+    /**
+     * Adds a positive amount to the passenger's balance[cite: 14].
+     *
+     * @throws ModelExceptions.InvalidAmountException if {@code amount} is zero or
+     *         negative[cite: 13, 14]
+     */
     public void deposit(BigDecimal amount) {
         if (amount.signum() <= 0) throw new ModelExceptions.InvalidAmountException("Deposit must be positive");
         balance = balance.add(amount);
     }
 
-    /** Deducts the amount, or throws and leaves the balance untouched. */
+    /**
+     * Deducts {@code amount} from the balance, leaving it unchanged if funds are
+     * insufficient[cite: 14].
+     *
+     * @throws ModelExceptions.InsufficientFundsException if {@code balance < amount}[cite: 13, 14]
+     */
     public void charge(BigDecimal amount) {
         if (balance.compareTo(amount) < 0) {
             throw new ModelExceptions.InsufficientFundsException(amount, balance);

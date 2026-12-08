@@ -30,6 +30,14 @@ public class ConsoleMenu {
    
     private final List<Item> items; // filled in by the constructor, once every field is assigned
 
+    /**
+     * Text-based menu interface for passenger actions (account registration/login,
+     * deposits, flight search and booking, ticket viewing/cancellation, and check-in)[cite: 28].
+     *
+     * <p>Filters menu entries based on {@link Session} login state and delegates
+     * domain operations to {@link AccountManager}, {@link BookingService},
+     * {@link CheckInService}, and {@link AirportGateway}[cite: 22, 23, 24, 28, 31].
+     */
     public ConsoleMenu(AccountManager accounts, BookingService booking, CheckInService checkIn,
                        AirportGateway gateway, Session session, InputReader in) {
         this.accounts = accounts; this.booking = booking; this.checkIn = checkIn;
@@ -48,6 +56,13 @@ public class ConsoleMenu {
             new Item("Quit",            Visible.ALWAYS,     () -> running = false));
     }
 
+    /**
+     * Starts the console menu loop until the user quits or input closes[cite: 28].
+     *
+     * <p>Catches user-facing UI, model, and service exceptions, as well as backend
+     * {@link IllegalStateException} / {@link IllegalArgumentException} errors,
+     * printing messages without terminating the session loop[cite: 13, 27, 28, 32].
+     */
     public void run() {
         System.out.println("=== Airport Program ===");
         while (running) {
@@ -88,6 +103,12 @@ public class ConsoleMenu {
         System.out.println("Balance: " + MoneyFormatter.format(me.getBalance()));
     }
 
+    /**
+     * Searches flights by origin, destination, and date, lets the user pick a
+     * flight and available seat, and books a {@link Ticket} for the active user[cite: 15, 22, 23, 28].
+     *
+     * @throws UiExceptions.NotLoggedInException if no user is currently logged in[cite: 28, 31, 32]
+     */
     private void bookFlight() {
         Passenger me = session.require();
         List<Flight> flights = gateway.searchFlights(
@@ -110,6 +131,10 @@ public class ConsoleMenu {
         tickets.forEach(t -> System.out.println(describe(t)));
     }
 
+    /**
+     * Prompts for confirmation and cancels one of the current passenger's tickets,
+     * displaying the refunded amount[cite: 23, 28, 30].
+     */
     private void cancelTicket() {
         Passenger me = session.require();
         Ticket ticket = pickTicket(me);

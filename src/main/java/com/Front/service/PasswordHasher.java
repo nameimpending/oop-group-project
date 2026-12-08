@@ -8,7 +8,13 @@ import java.util.Base64;
 import javax.crypto.SecretKeyFactory;
 import javax.crypto.spec.PBEKeySpec;
 
-/** All password security lives here, so upgrading the algorithm touches one file. */
+/**
+ * Utility for hashing and verifying user passwords using PBKDF2 with HMAC-SHA256
+ * and a per-password random salt[cite: 26].
+ *
+ * <p>Stored values use the {@code base64(salt):base64(derivedKey)} format so each
+ * password produces a distinct hash even when identical[cite: 26].
+ */
 public final class PasswordHasher {
     private static final int ITERATIONS = 120_000; // raise over time as hardware improves
     private static final int KEY_BITS = 256;
@@ -17,13 +23,30 @@ public final class PasswordHasher {
 
     private PasswordHasher() {}
 
-    /** Returns "salt:hash" (both Base64). A fresh random salt means equal passwords hash differently. */
+    /**
+     * Generates a fresh random salt and derives a salted password hash string in
+     * {@code salt:hash} format[cite: 26].
+     *
+     * @param password plain-text password to hash
+     * @return encoded {@code salt:hash} string
+     * @throws ServiceExceptions.PasswordHashingException if the PBKDF2 algorithm
+     *         is unavailable in the runtime environment
+     */
     public static String hash(String password) {
         byte[] salt = new byte[SALT_BYTES];
         RANDOM.nextBytes(salt);
         return encode(salt) + ":" + encode(derive(password, salt));
     }
 
+    /**
+     * Verifies {@code password} against a stored {@code salt:hash} string using a
+     * constant-time comparison[cite: 26].
+     *
+     * @param password candidate plain-text password
+     * @param stored previously generated {@code salt:hash} value
+     * @return {@code true} if the derived key matches the stored hash
+     * @throws ServiceExceptions.PasswordHashingException if key derivation fails[cite: 26, 27]
+     */
     public static boolean verify(String password, String stored) {
         String[] parts = stored.split(":");
         byte[] expected = Base64.getDecoder().decode(parts[1]);

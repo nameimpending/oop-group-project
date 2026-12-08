@@ -7,7 +7,11 @@ import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.Scanner;
 
-/** All console input. Bad input becomes InvalidInputException, so the menu has no parse/try blocks. */
+/**
+ * Wraps console/stream input and converts malformed or out-of-range entries into
+ * {@link UiExceptions.InvalidInputException} (or {@link UiExceptions.InputClosedException}
+ * on EOF) so menu actions stay free of parsing boilerplate[cite: 29, 32].
+ */
 public class InputReader {
     private final Scanner in;
 
