@@ -10,24 +10,51 @@ public class Airport {
     List<Terminal> terminals = new ArrayList<>();
     List<Runway> runways = new ArrayList<>();
     List<Flight> flights = new ArrayList<>();
+    Location airportLocation;
 
-    public Airport(String newName, String newCode){
+    public Airport(String newName, String newCode, Location newLocation){
         airportName = newName;
         iataCode = newCode;
+        airportLocation = newLocation;
         //TODO: Make sure user creates at least one runway
 
     }
     public class Runway {
         //This class only needs to be used when checking what runways are free
-        private int runwayId;
-        private float length;
-        private boolean isOccupied = false;
+        private final int runwayId;
+        private final float length;
         private Flight currentFlight;
 
         public Runway(int id, float len) {
             runwayId = id;
             length = len;
         }
+
+        void occupyRunway(Flight flight) {
+            if (flight == null) throw new IllegalArgumentException("Flight cannot be null");
+            if (isOccupied()) throw new IllegalStateException("Runway is occupied");
+
+            currentFlight = flight;
+        }
+
+        boolean isOccupied() {
+            return currentFlight != null;
+        }
+
+        void releaseRunway(Flight flight) {
+            if (flight == null || currentFlight != flight) {
+                throw new IllegalStateException("This flight does not occupy the runway");
+            }
+
+            currentFlight = null;
+        }
+    }
+
+    public Runway findAvailableRunway(float requiredLength) {
+        return runways.stream()
+                .filter(runway -> !runway.isOccupied() && runway.length >= requiredLength)
+                .findFirst()
+                .orElseThrow(() -> new IllegalStateException("No suitable runway is available"));
     }
 
     public void addFlight(Flight newFlight) {

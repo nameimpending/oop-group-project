@@ -16,7 +16,7 @@ public class Flight {
 
 
     enum FlightStatus {
-        SCHEDULED, DELAYED, BOARDING, DEPARTED, CANCELLED
+        SCHEDULED, DELAYED, BOARDING, DEPARTED, CANCELLED, LANDED
     }
     FlightStatus status;
 

@@ -19,8 +19,12 @@ public class AirportRegistry {
     }
 
     public Optional<Airport> findByIataCode(String code) {
-
-        return Optional.empty();
+        if (code == null) {
+            return Optional.empty();
+        }
+        return airports.stream()
+                .filter(airport -> code.equals(airport.iataCode))
+                .findFirst();
     }
 
     public List<Airport> getAirports() {
