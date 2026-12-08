@@ -1,7 +1,6 @@
 package com.Backend;
 
 import com.Backend.AdminPanel.AppData;
-import com.Backend.AdminPanel.FlightData;
 import com.Front.ui.InputReader;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
@@ -11,7 +10,6 @@ import java.io.ByteArrayInputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.LocalDateTime;
-import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
@@ -49,7 +47,7 @@ class AdminPanelTest {
                 .flightNumber(101)
                 .build();
         departure.addFlight(flight);
-        departureTerminal.gates.get(0).currentFlight = flight;
+        departureTerminal.gates.getFirst().currentFlight = flight;
 
         Flight departedFlight = new Flight.Builder()
                 .plane(airplane)

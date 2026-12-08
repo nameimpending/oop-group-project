@@ -589,20 +589,6 @@ public class AdminPanel {
 
     // Persistence
     /**
-     * Loads saved registry data, returning empty collections if the file does not exist.
-     *
-     * @return data loaded from the configured file
-     * @throws IOException if the file exists but cannot be read or parsed
-     */
-    private AppData loadData() throws IOException {
-        if (Files.notExists(appDataFile)) {
-            return new AppData(new ArrayList<>(), new ArrayList<>(), new ArrayList<>());
-        }
-
-        return JSON.readValue(appDataFile.toFile(), AppData.class);
-    }
-
-    /**
      * Writes registry data as formatted JSON to the configured data file.
      *
      * @param data data to save

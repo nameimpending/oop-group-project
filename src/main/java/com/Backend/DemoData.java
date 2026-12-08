@@ -107,8 +107,8 @@ public final class DemoData {
         Airplane plane = new Airplane(planeId, planeName, rows, cols);
         registry.addAirplane(plane);
 
-        Terminal depTerminal = dep.terminals.get(0);
-        Terminal arrTerminal = arr.terminals.get(0);
+        Terminal depTerminal = dep.terminals.getFirst();
+        Terminal arrTerminal = arr.terminals.getFirst();
 
         Flight flight = new Flight.Builder()
                 .plane(plane)

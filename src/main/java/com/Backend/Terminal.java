@@ -10,7 +10,7 @@ public class Terminal {
     List<Gate> gates = new ArrayList<>();
 
     /** The gate is used for boarding. Passengers must check in and enter the gate before boarding their flight. */
-    class Gate {
+    static class Gate {
         List<PassengerId> waitingRoom = new ArrayList<>(); // Passengers in the waiting room
         Flight currentFlight;
         int gateNum;
