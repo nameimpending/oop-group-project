@@ -32,6 +32,8 @@ Extra:
 
 A Java 21 object-oriented flight scheduling, airport operations, and passenger reservation application featuring both a text-based console UI and an embedded HTTP web interface.
 
+## Backend UML Diagram: doc/backend-uml.md
+
 ## Prerequisites
 - **Java:** JDK 21+
 - **Build Tool:** Maven Wrapper (`.\mvnw` on Windows PowerShell / `./mvnw` on macOS/Linux)
