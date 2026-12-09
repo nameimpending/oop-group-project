@@ -1,0 +1,836 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Diagram>
+  <ID>JAVA</ID>
+  <OriginalElement>C:/Users/dmaly/Documents/oop-group-project</OriginalElement>
+  <nodes>
+    <node x="2009.1232749432984" y="1119.7095554910702">com.Front.web.ApiHandler</node>
+    <node x="705.6418005009558" y="462.9757947651748">com.Backend.Location.GeoPoint</node>
+    <node x="239.2339387222343" y="1571.7442234464588">com.Front.ui.UiExceptions</node>
+    <node x="3311.2734194744567" y="2860.346675081551">com.Backend.AdminPanel.TerminalData</node>
+    <node x="2713.2772896812608" y="2869.6179531992425">com.Backend.AdminPanel.AirplaneData</node>
+    <node x="2558.240566991057" y="573.0959123135824">com.Front.service.AirportGateway</node>
+    <node x="1062.99224363791" y="20.29685997168292">com.Front.service.ServiceExceptions.ServiceException</node>
+    <node x="1258.9644822926346" y="186.62201899158876">com.Front.service.ServiceExceptions.InvalidRegistrationException</node>
+    <node x="284.160612946369" y="2102.1851883649238">com.Front.web.AccountApiTest</node>
+    <node x="3529.3167650990513" y="1211.917086730696">com.Front.ui.ConsoleMenu</node>
+    <node x="1905.112683773083" y="1726.5973843004908">com.Backend.AirportRegistryTest</node>
+    <node x="477.1040902849777" y="1463.3832238832754">com.Backend.Flight.Builder</node>
+    <node x="1533.2975342654468" y="1897.0427455483727">com.Front.web.WebTestBase</node>
+    <node x="2444.567950930358" y="1764.445392576986">com.Front.web.ApiHandler.Request</node>
+    <node x="1664.3857295452383" y="982.4638616543975">com.Front.service.BookingService</node>
+    <node x="1523.293732535636" y="2545.2065200518023">com.Backend.BackendAirportGatewayTest</node>
+    <node x="1943.367371891768" y="223.31837674024257">com.Front.model.ModelExceptions</node>
+    <node x="431.00079613392063" y="688.256700629773">com.Front.model.ModelExceptions.InvalidAmountException</node>
+    <node x="1614.0671992454243" y="162.69340010386748">com.Front.service.ServiceExceptions.UsernameTakenException</node>
+    <node x="751.7600319942983" y="811.0864484705045">com.Backend.Location</node>
+    <node x="457.77505514763527" y="878.7382940089886">com.Front.service.PasswordHasher</node>
+    <node x="1262.2923655857721" y="1711.0878947840292">com.Backend.AdminPanelRunner</node>
+    <node x="2737.5411244167385" y="1475.320550142378">com.Front.service.AccountManagerTest</node>
+    <node x="1359.3241376571675" y="1151.5537784295568">com.Front.web.ApiHandler.Route</node>
+    <node x="376.5817006068805" y="1902.1153903245938">com.Front.ui.UiExceptions.InvalidInputException</node>
+    <node x="1548.0017825800533" y="2232.066062085676">com.Front.web.FlightApiTest</node>
+    <node x="222.34181815845864" y="1716.8985081173944">com.Main</node>
+    <node x="2516.09284888682" y="892.0650048763848">com.Front.web.SessionStore</node>
+    <node x="2197.153153724375" y="251.91143755177416">com.Backend.Airplane.Seat.SeatType</node>
+    <node x="2231.184404840893" y="737.9759364242918">com.Backend.Terminal</node>
+    <node x="2379.6830750731197" y="2396.91748659529">com.Backend.BackendAirportGateway</node>
+    <node x="758.6715057989574" y="228.8560037989884">com.Front.service.ServiceExceptions.PasswordHashingException</node>
+    <node x="2906.233543462775" y="-8.645556464632932">com.Backend.PassengerId</node>
+    <node x="916.078060804495" y="1600.053570930147">com.Front.ui.MoneyFormatter</node>
+    <node x="1458.0374800703146" y="543.569675718744">com.Front.model.ModelExceptions.InsufficientFundsException</node>
+    <node x="2137.578910839085" y="2637.406802308481">com.Backend.AirplaneTest</node>
+    <node x="3092.6133513842237" y="436.09778358397784">com.Front.model.Passenger</node>
+    <node x="439.26188006243524" y="462.21671648640086">com.Front.model.ModelExceptions.ModelException</node>
+    <node x="2838.734148451354" y="2574.425831020876">com.Backend.AdminPanel.AirportData</node>
+    <node x="-136.6437344069809" y="1873.209689031474">com.Backend.DemoData</node>
+    <node x="1202.74857648322" y="1384.3978100770594">com.Front.service.BookingServiceTest</node>
+    <node x="2229.67064499581" y="475.9550606461697">com.Backend.Terminal.Gate</node>
+    <node x="1973.502419028011" y="1972.9759602199338">com.Backend.Airport</node>
+    <node x="1086.7463364828973" y="728.9584424350329">com.Backend.Airplane</node>
+    <node x="3293.0573624269227" y="2305.5842189631944">com.Backend.AdminPanel.AppData</node>
+    <node x="2825.079079585953" y="1177.7667061916986">com.Front.service.AccountManager</node>
+    <node x="1892.6559727453275" y="555.3261010827752">com.Backend.Airplane.Seat</node>
+    <node x="683.9254938399844" y="1757.667516242101">com.Front.web.WebServer</node>
+    <node x="966.5515003880373" y="1860.7320053122144">com.Front.ui.UiExceptions.NotLoggedInException</node>
+    <node x="996.6998602988006" y="530.6359233185483">com.Backend.AdminPanelTest</node>
+    <node x="1637.960937860755" y="1427.9056657304861">com.Backend.Airport.Runway</node>
+    <node x="3312.8563619854735" y="2613.6808802934124">com.Backend.AdminPanel.RunwayData</node>
+    <node x="1158.7111411187168" y="2229.0324872104593">com.Front.web.DepositApiTest</node>
+    <node x="448.411106168822" y="1759.8525348996395">com.Front.ui.UiExceptions.UiException</node>
+    <node x="3285.7360914301134" y="1080.8269712197898">com.Front.ui.Session</node>
+    <node x="1163.4838523143237" y="1983.7437034614445">com.Front.web.StaticFilesTest</node>
+    <node x="3565.4361611754293" y="2503.7081056823304">com.Backend.AdminPanel.FlightData</node>
+    <node x="3298.4384724309766" y="1881.5124652680056">com.Backend.PricingService</node>
+    <node x="2968.1458570557193" y="165.80481828769524">com.Front.model.Ticket</node>
+    <node x="3093.6024157550964" y="881.749575208158">com.Front.ui.ConsoleMenu.Item</node>
+    <node x="699.2083494254364" y="-13.570676594657279">com.Front.service.ServiceExceptions</node>
+    <node x="2098.3022856182265" y="946.6483919220518">com.Front.service.CheckInService</node>
+    <node x="2865.5901861325533" y="1771.8240421955588">com.Backend.AdminPanel</node>
+    <node x="674.2308503952052" y="1968.8797294714009">com.Front.ui.UiExceptions.InputClosedException</node>
+    <node x="869.3879354191787" y="1002.5674922546116">com.Backend.Flight</node>
+    <node x="1892.416183219996" y="376.99784097224995">com.Backend.Airplane.Seat.TravelClass</node>
+    <node x="3389.686203570066" y="311.6823970224935">com.Front.service.Account</node>
+    <node x="1429.9549986904624" y="764.7602542445746">com.Backend.Flight.FlightStatus</node>
+    <node x="1082.7129880945533" y="355.5567853068126">com.Front.web.StaticHandler</node>
+    <node x="2011.7794266971428" y="2220.2272876616257">com.Backend.AirportRegistry</node>
+    <node x="3263.875329601551" y="1597.2391605463788">com.Front.ui.ConsoleMenu.Visible</node>
+    <node x="434.5825769673347" y="272.1300884619273">com.Front.service.ServiceExceptions.TicketNotFoundException</node>
+    <node x="2308.650453638089" y="2044.570885593033">com.Front.web.ApiHandler.HttpError</node>
+    <node x="3434.316923668456" y="759.3473701006286">com.Front.ui.InputReader</node>
+    <node x="773.7762260858456" y="2092.069741473124">com.Front.web.RequestHandlingTest</node>
+  </nodes>
+  <notes />
+  <edges>
+    <edge source="com.Backend.Airplane" target="com.Backend.Airplane.Seat" relationship="TO_MANY">
+      <point x="131.99966351710282" y="-4.424350329372828E-4" />
+      <point x="1412.455" y="835.458" />
+      <point x="1412.455" y="733.0" />
+      <point x="2029.656" y="733.0" />
+      <point x="2.7254672431809013E-5" y="70.49989891722487" />
+    </edge>
+    <edge source="com.Backend.AirportRegistry" target="com.Backend.Airport" relationship="TO_MANY">
+      <point x="-58.77700766913176" y="-132.0" />
+      <point x="0.0" y="93.0" />
+    </edge>
+    <edge source="com.Front.web.RequestHandlingTest" target="com.Front.web.WebTestBase" relationship="GENERALIZATION">
+      <point x="155.4997739141545" y="2.5852687622318626E-4" />
+      <point x="1503.0" y="2161.07" />
+      <point x="1503.0" y="2026.0430000000001" />
+      <point x="-155.49953426544675" y="2.544516273701447E-4" />
+    </edge>
+    <edge source="com.Backend.AdminPanel.TerminalData" target="com.Backend.AdminPanel" relationship="INNER_CLASS">
+      <point x="-4.1947445652112947E-4" y="-56.99967508155078" />
+      <point x="3402.773" y="2835.0" />
+      <point x="2821.234" y="2835.0" />
+      <point x="2821.234" y="2543.0" />
+      <point x="3037.09" y="2543.0" />
+      <point x="-1.86132553153584E-4" y="368.99995780444124" />
+    </edge>
+    <edge source="com.Front.web.StaticFilesTest" target="com.Front.web.WebTestBase" relationship="GENERALIZATION">
+      <point x="154.5001476856762" y="2.96538555630832E-4" />
+      <point x="1503.0" y="2052.744" />
+      <point x="1503.0" y="2026.0430000000001" />
+      <point x="-155.49953426544675" y="2.544516273701447E-4" />
+    </edge>
+    <edge source="com.Backend.BackendAirportGateway" target="com.Backend.PricingService" relationship="TO_ONE">
+      <point x="199.5" y="-9.917486595290029" />
+      <point x="3271.375329601551" y="2528.0" />
+      <point x="3271.375329601551" y="1926.5124652680056" />
+      <point x="-142.0" y="0.0" />
+    </edge>
+    <edge source="com.Front.web.FlightApiTest" target="com.Front.web.WebTestBase" relationship="GENERALIZATION">
+      <point x="2.1741994669355336E-4" y="-105.00006208567629" />
+      <point x="1725.002" y="2193.0" />
+      <point x="1503.0" y="2193.0" />
+      <point x="1503.0" y="2026.0430000000001" />
+      <point x="-155.49953426544675" y="2.544516273701447E-4" />
+    </edge>
+    <edge source="com.Front.web.ApiHandler" target="com.Backend.Flight" relationship="TO_MANY">
+      <point x="-220.50027494329834" y="4.445089298314997E-4" />
+      <point x="1881.0" y="1392.71" />
+      <point x="1881.0" y="1300.0" />
+      <point x="1382.249" y="1300.0" />
+      <point x="1382.249" y="1319.5" />
+      <point x="117.50006458082123" y="52.93250774538842" />
+    </edge>
+    <edge source="com.Backend.AdminPanel.AppData" target="com.Backend.AdminPanel" relationship="INNER_CLASS">
+      <point x="-3.62426922947634E-4" y="68.99978103680542" />
+      <point x="3511.557" y="2543.0" />
+      <point x="3037.09" y="2543.0" />
+      <point x="-1.86132553153584E-4" y="368.99995780444124" />
+    </edge>
+    <edge source="com.Backend.Flight.FlightStatus" target="com.Backend.Flight" relationship="INNER_CLASS">
+      <point x="1.3095375379634788E-6" y="56.99974575542535" />
+      <point x="1539.955" y="981.0" />
+      <point x="971.888" y="981.0" />
+      <point x="-14.999935419178655" y="-264.0004922546116" />
+    </edge>
+    <edge source="com.Front.ui.ConsoleMenu" target="com.Front.service.AccountManager" relationship="TO_ONE">
+      <point x="-215.49976509905127" y="-23.20708673069589" />
+      <point x="3018.079" y="1377.71" />
+      <point x="-7.958595278978464E-5" y="81.00029380830142" />
+    </edge>
+    <edge source="com.Backend.Airport" target="com.Backend.Terminal" relationship="TO_MANY">
+      <point x="-133.00041902801104" y="15.000039780066345" />
+      <point x="1861.798" y="2080.976" />
+      <point x="1861.798" y="1831.0" />
+      <point x="1579.249" y="1831.0" />
+      <point x="1579.249" y="914.565" />
+      <point x="2308.184" y="914.565" />
+      <point x="-4.04840892770153E-4" y="31.500063575708168" />
+    </edge>
+    <edge source="com.Front.service.BookingServiceTest" target="com.Backend.Airplane.Seat" relationship="TO_ONE">
+      <point x="-163.50257648321985" y="-92.99981007705946" />
+      <point x="1218.746" y="1055.067" />
+      <point x="1412.455" y="1055.067" />
+      <point x="1412.455" y="733.0" />
+      <point x="2029.656" y="733.0" />
+      <point x="2.7254672431809013E-5" y="70.49989891722487" />
+    </edge>
+    <edge source="com.Backend.Airport" target="com.Backend.Location" relationship="TO_ONE">
+      <point x="-112.223419028011" y="93.00003978006634" />
+      <point x="1994.279" y="2459.566" />
+      <point x="-154.144" y="2459.566" />
+      <point x="-154.144" y="1316.0" />
+      <point x="840.0" y="1316.0" />
+      <point x="840.0" y="934.458" />
+      <point x="877.26" y="934.458" />
+      <point x="-3.199429829692235E-5" y="31.499551529495534" />
+    </edge>
+    <edge source="com.Backend.BackendAirportGatewayTest" target="com.Backend.BackendAirportGateway" relationship="TO_ONE">
+      <point x="243.50026746436401" y="-126.29952005180212" />
+      <point x="2195.0" y="2619.907" />
+      <point x="2195.0" y="2586.0" />
+      <point x="2339.0" y="2586.0" />
+      <point x="2339.0" y="2552.917" />
+      <point x="-199.50007507311966" y="14.999513404709887" />
+    </edge>
+    <edge source="com.Front.service.AccountManager" target="com.Front.model.Passenger" relationship="TO_MANY">
+      <point x="-142.57907958595297" y="-80.99970619169858" />
+      <point x="2875.5" y="1140.0" />
+      <point x="3033.079" y="1140.0" />
+      <point x="3033.079" y="643.098" />
+      <point x="-118.0003513842239" y="15.000216416022113" />
+    </edge>
+    <edge source="com.Front.ui.UiExceptions.NotLoggedInException" target="com.Front.ui.UiExceptions" relationship="INNER_CLASS">
+      <point x="-114.49950038803729" y="20.935994687785524" />
+      <point x="648.0" y="1913.168" />
+      <point x="648.0" y="1884.615" />
+      <point x="410.734" y="1884.615" />
+      <point x="410.734" y="1603.244" />
+      <point x="77.00006127776567" y="-2.2344645890370884E-4" />
+    </edge>
+    <edge source="com.Backend.Location.GeoPoint" target="com.Backend.Location" relationship="INNER_CLASS">
+      <point x="56.61823149334248" y="69.0" />
+      <point x="0.0" y="-31.5" />
+    </edge>
+    <edge source="com.Front.web.ApiHandler" target="com.Front.service.BookingService" relationship="TO_ONE">
+      <point x="-220.50027494329834" y="32.696444508929744" />
+      <point x="1923.0" y="1425.406" />
+      <point x="1923.0" y="1207.054" />
+      <point x="1805.386" y="1207.054" />
+      <point x="2.704547616758646E-4" y="57.00013834560241" />
+    </edge>
+    <edge source="com.Front.service.BookingServiceTest" target="com.Front.service.AirportGateway" relationship="TO_ONE">
+      <point x="179.50042351678007" y="-66.99181007705943" />
+      <point x="1985.0" y="1410.406" />
+      <point x="1985.0" y="1094.565" />
+      <point x="2432.684" y="1094.565" />
+      <point x="2432.684" y="688.596" />
+      <point x="-184.99956699105724" y="8.76864176007075E-5" />
+    </edge>
+    <edge source="com.Backend.Airport" target="com.Backend.Airport.Runway" relationship="TO_MANY">
+      <point x="-133.0" y="-10.499960219933655" />
+      <point x="1891.5" y="2055.476" />
+      <point x="1891.5" y="1525.406" />
+      <point x="109.0" y="-10.499665730486186" />
+    </edge>
+    <edge source="com.Backend.Flight.Builder" target="com.Backend.Airplane" relationship="TO_ONE">
+      <point x="69.3959097150223" y="-117.00022388327534" />
+      <point x="712.5" y="963.0" />
+      <point x="1218.746" y="963.0" />
+      <point x="-3.364828971825773E-4" y="106.49955756496706" />
+    </edge>
+    <edge source="com.Front.web.ApiHandler" target="com.Front.web.SessionStore" relationship="TO_ONE">
+      <point x="220.5" y="-60.442849299371574" />
+      <point x="2628.593" y="1332.2667061916986" />
+      <point x="-17.49984888682002" y="105.0" />
+    </edge>
+    <edge source="com.Front.model.ModelExceptions.InvalidAmountException" target="com.Front.model.ModelExceptions.ModelException" relationship="GENERALIZATION">
+      <point x="124.00020386607935" y="16.701299370226934" />
+      <point x="995.26" y="736.458" />
+      <point x="995.26" y="706.0" />
+      <point x="979.2" y="706.0" />
+      <point x="979.2" y="444.717" />
+      <point x="538.262" y="444.717" />
+      <point x="1.1993756470474182E-4" y="-31.49971648640087" />
+    </edge>
+    <edge source="com.Front.ui.UiExceptions.UiException" target="com.Front.ui.UiExceptions" relationship="INNER_CLASS">
+      <point x="86.49989383117793" y="4.6510036054314696E-4" />
+      <point x="648.0" y="1791.353" />
+      <point x="648.0" y="1884.615" />
+      <point x="410.734" y="1884.615" />
+      <point x="410.734" y="1603.244" />
+      <point x="77.00006127776567" y="-2.2344645890370884E-4" />
+    </edge>
+    <edge source="com.Front.web.ApiHandler.Request" target="com.Front.web.ApiHandler" relationship="INNER_CLASS">
+      <point x="-4.974950930358318" y="-105.00039257698609" />
+      <point x="2613.593" y="1708.71" />
+      <point x="2484.0" y="1708.71" />
+      <point x="2484.0" y="1392.71" />
+      <point x="220.49972505670166" y="4.445089298314997E-4" />
+    </edge>
+    <edge source="com.Backend.BackendAirportGatewayTest" target="com.Backend.AirportRegistry" relationship="TO_ONE">
+      <point x="2.6746436401481333E-4" y="-200.9995200518024" />
+      <point x="1766.794" y="2515.0" />
+      <point x="2165.279" y="2515.0" />
+      <point x="-4.266971427568933E-4" y="131.99971233837414" />
+    </edge>
+    <edge source="com.Backend.Airplane.Seat.TravelClass" target="com.Backend.Airplane.Seat" relationship="INNER_CLASS">
+      <point x="-1.8321999596082605E-4" y="57.0001590277501" />
+      <point x="2001.416" y="524.0" />
+      <point x="2029.656" y="524.0" />
+      <point x="2.7254672431809013E-5" y="-70.50010108277513" />
+    </edge>
+    <edge source="com.Backend.Flight" target="com.Backend.Airplane" relationship="TO_ONE">
+      <point x="6.458082134486176E-5" y="-264.0004922546116" />
+      <point x="986.888" y="963.0" />
+      <point x="1218.746" y="963.0" />
+      <point x="-3.364828971825773E-4" y="106.49955756496706" />
+    </edge>
+    <edge source="com.Front.ui.UiExceptions.InputClosedException" target="com.Front.ui.UiExceptions.UiException" relationship="GENERALIZATION">
+      <point x="1.4960479484216194E-4" y="-31.49972947140077" />
+      <point x="785.231" y="1949.0" />
+      <point x="666.425" y="1949.0" />
+      <point x="666.425" y="1776.353" />
+      <point x="86.49989383117793" y="-14.999534899639457" />
+    </edge>
+    <edge source="com.Front.model.ModelExceptions.InsufficientFundsException" target="com.Front.model.ModelExceptions" relationship="INNER_CLASS">
+      <point x="-2.5824800703146593" y="31.5003242812561" />
+      <point x="1642.455" y="686.136" />
+      <point x="849.26" y="686.136" />
+      <point x="849.26" y="618.476" />
+      <point x="407.0" y="618.476" />
+      <point x="407.0" y="487.5" />
+      <point x="204.842" y="487.5" />
+      <point x="204.842" y="-31.070999999999998" />
+      <point x="2036.3670000000002" y="-31.070999999999998" />
+      <point x="-3.7189176782703726E-4" y="-31.500376740242558" />
+    </edge>
+    <edge source="com.Front.service.AccountManager" target="com.Backend.PassengerId" relationship="TO_MANY">
+      <point x="-7.958595278978464E-5" y="-80.99970619169858" />
+      <point x="3018.079" y="437.0" />
+      <point x="2950.646" y="437.0" />
+      <point x="-38.08754346277465" y="56.999556464632946" />
+    </edge>
+    <edge source="com.Front.web.ApiHandler" target="com.Front.web.ApiHandler.Route" relationship="TO_MANY">
+      <point x="-220.5" y="-224.65555549107012" />
+      <point x="97.5" y="-14.999778429556727" />
+    </edge>
+    <edge source="com.Front.service.ServiceExceptions.UsernameTakenException" target="com.Front.service.ServiceExceptions" relationship="INNER_CLASS">
+      <point x="-1.9924542425542313E-4" y="31.499599896132537" />
+      <point x="1741.067" y="324.0" />
+      <point x="741.172" y="324.0" />
+      <point x="741.172" y="155.0" />
+      <point x="797.208" y="155.0" />
+      <point x="-3.494254364113658E-4" y="31.49967659465728" />
+    </edge>
+    <edge source="com.Front.web.WebTestBase" target="com.Front.web.WebServer" relationship="TO_ONE">
+      <point x="-155.5" y="-77.04274554837275" />
+      <point x="1228.0515003880373" y="1949.0" />
+      <point x="1228.0515003880373" y="1793.5878947840292" />
+      <point x="110.0" y="-33.07962145807187" />
+    </edge>
+    <edge source="com.Front.service.AccountManagerTest" target="com.Front.service.AccountManager" relationship="TO_ONE">
+      <point x="-1.2441673834473477E-4" y="-92.99955014237798" />
+      <point x="2939.041" y="1441.0" />
+      <point x="3018.079" y="1441.0" />
+      <point x="-7.958595278978464E-5" y="81.00029380830142" />
+    </edge>
+    <edge source="com.Backend.Airplane" target="com.Backend.PassengerId" relationship="TO_MANY">
+      <point x="131.99966351710282" y="64.10655756496715" />
+      <point x="2212.171" y="899.565" />
+      <point x="2212.171" y="437.0" />
+      <point x="2950.646" y="437.0" />
+      <point x="-38.08754346277465" y="56.999556464632946" />
+    </edge>
+    <edge source="com.Backend.AirportRegistry" target="com.Backend.Airplane" relationship="TO_MANY">
+      <point x="-153.50042669714276" y="122.33871233837408" />
+      <point x="-169.144" y="2474.566" />
+      <point x="-169.144" y="861.238" />
+      <point x="734.26" y="861.238" />
+      <point x="734.26" y="963.0" />
+      <point x="1218.746" y="963.0" />
+      <point x="-3.364828971825773E-4" y="106.49955756496706" />
+    </edge>
+    <edge source="com.Backend.Airplane.Seat.SeatType" target="com.Backend.Airplane.Seat" relationship="INNER_CLASS">
+      <point x="-102.5001537243752" y="0.4445624482258381" />
+      <point x="2153.5" y="309.356" />
+      <point x="2153.5" y="524.0" />
+      <point x="2029.656" y="524.0" />
+      <point x="2.7254672431809013E-5" y="-70.50010108277513" />
+    </edge>
+    <edge source="com.Front.service.ServiceExceptions.InvalidRegistrationException" target="com.Front.service.ServiceExceptions.ServiceException" relationship="GENERALIZATION">
+      <point x="14.999517707365385" y="-31.500018991588746" />
+      <point x="1410.964" y="134.0" />
+      <point x="1151.5" y="134.0" />
+      <point x="-50.99224363790995" y="43.50014002831708" />
+    </edge>
+    <edge source="com.Backend.Terminal.Gate" target="com.Backend.Flight" relationship="TO_ONE">
+      <point x="66.51335500419009" y="56.999939353830314" />
+      <point x="2402.684" y="1069.148" />
+      <point x="1963.886" y="1069.148" />
+      <point x="1963.886" y="1300.0" />
+      <point x="1382.249" y="1300.0" />
+      <point x="1382.249" y="1319.5" />
+      <point x="117.50006458082123" y="52.93250774538842" />
+    </edge>
+    <edge source="com.Front.ui.ConsoleMenu" target="com.Front.service.CheckInService" relationship="TO_ONE">
+      <point x="-215.49976509905127" y="-162.59008673069593" />
+      <point x="3486.236" y="1238.327" />
+      <point x="3486.236" y="1362.0" />
+      <point x="2508.593" y="1362.0" />
+      <point x="2508.593" y="991.648" />
+      <point x="126.99971438177363" y="-3.9192205179006123E-4" />
+    </edge>
+    <edge source="com.Backend.AirplaneTest" target="com.Backend.BackendAirportGateway" relationship="TO_ONE">
+      <point x="8.91609151949524E-5" y="-44.99980230848087" />
+      <point x="2212.579" y="2586.0" />
+      <point x="2339.0" y="2586.0" />
+      <point x="2339.0" y="2552.917" />
+      <point x="-199.50007507311966" y="14.999513404709887" />
+    </edge>
+    <edge source="com.Front.service.BookingService" target="com.Front.service.AirportGateway" relationship="TO_ONE">
+      <point x="141.00027045476168" y="1.3834560240866267E-4" />
+      <point x="1985.0" y="1039.464" />
+      <point x="1985.0" y="1094.565" />
+      <point x="2432.684" y="1094.565" />
+      <point x="2432.684" y="688.596" />
+      <point x="-184.99956699105724" y="8.76864176007075E-5" />
+    </edge>
+    <edge source="com.Front.web.ApiHandler" target="com.Front.service.AirportGateway" relationship="TO_ONE">
+      <point x="-220.50027494329834" y="-186.2095554910702" />
+      <point x="1985.0" y="1206.5" />
+      <point x="1985.0" y="1094.565" />
+      <point x="2432.684" y="1094.565" />
+      <point x="2432.684" y="688.596" />
+      <point x="-184.99956699105724" y="8.76864176007075E-5" />
+    </edge>
+    <edge source="com.Front.service.BookingServiceTest" target="com.Backend.Flight" relationship="TO_ONE">
+      <point x="4.235167800743511E-4" y="-92.99981007705946" />
+      <point x="1382.249" y="1319.5" />
+      <point x="117.50006458082123" y="52.93250774538842" />
+    </edge>
+    <edge source="com.Front.service.AccountManager" target="com.Front.service.Account" relationship="TO_MANY">
+      <point x="29.99992041404721" y="-81.0" />
+      <point x="3048.079" y="852.5977835839778" />
+      <point x="3416.816923668456" y="852.5977835839778" />
+      <point x="-104.86927990160984" y="92.99999999999994" />
+    </edge>
+    <edge source="com.Front.ui.UiExceptions.InvalidInputException" target="com.Front.ui.UiExceptions" relationship="INNER_CLASS">
+      <point x="115.50029939311952" y="-3.9032459380905493E-4" />
+      <point x="648.0" y="1933.615" />
+      <point x="648.0" y="1884.615" />
+      <point x="410.734" y="1884.615" />
+      <point x="410.734" y="1603.244" />
+      <point x="77.00006127776567" y="-2.2344645890370884E-4" />
+    </edge>
+    <edge source="com.Front.web.SessionStore" target="com.Front.model.Passenger" relationship="TO_MANY">
+      <point x="1.5111317998162122E-4" y="104.99999512361524" />
+      <point x="2646.093" y="1140.0" />
+      <point x="3033.079" y="1140.0" />
+      <point x="3033.079" y="643.098" />
+      <point x="-118.0003513842239" y="15.000216416022113" />
+    </edge>
+    <edge source="com.Backend.Flight" target="com.Backend.Location" relationship="TO_ONE">
+      <point x="-117.49993541917866" y="-4.922546115722071E-4" />
+      <point x="840.0" y="1266.567" />
+      <point x="840.0" y="934.458" />
+      <point x="877.26" y="934.458" />
+      <point x="-3.199429829692235E-5" y="31.499551529495534" />
+    </edge>
+    <edge source="com.Backend.Flight" target="com.Backend.Terminal" relationship="TO_ONE">
+      <point x="117.50006458082123" y="125.33050774538833" />
+      <point x="1185.249" y="1391.898" />
+      <point x="1185.249" y="1831.0" />
+      <point x="1579.249" y="1831.0" />
+      <point x="1579.249" y="914.565" />
+      <point x="2308.184" y="914.565" />
+      <point x="-4.04840892770153E-4" y="31.500063575708168" />
+    </edge>
+    <edge source="com.Front.web.ApiHandler" target="com.Front.service.AccountManager" relationship="TO_ONE">
+      <point x="220.49972505670166" y="-14.999555491070169" />
+      <point x="3018.079" y="1377.71" />
+      <point x="-7.958595278978464E-5" y="81.00029380830142" />
+    </edge>
+    <edge source="com.Backend.Airplane.Seat" target="com.Backend.PassengerId" relationship="TO_ONE">
+      <point x="108.84402725467248" y="-70.50010108277513" />
+      <point x="2138.5" y="437.0" />
+      <point x="2950.646" y="437.0" />
+      <point x="-38.08754346277465" y="56.999556464632946" />
+    </edge>
+    <edge source="com.Backend.AirplaneTest" target="com.Backend.AirportRegistry" relationship="TO_ONE">
+      <point x="75.0000891609152" y="1.976915191335138E-4" />
+      <point x="2324.0" y="2682.407" />
+      <point x="2324.0" y="2515.0" />
+      <point x="2165.279" y="2515.0" />
+      <point x="-4.266971427568933E-4" y="131.99971233837414" />
+    </edge>
+    <edge source="com.Front.model.ModelExceptions.ModelException" target="com.Front.model.ModelExceptions" relationship="INNER_CLASS">
+      <point x="-98.99988006243524" y="2.835135991290372E-4" />
+      <point x="407.0" y="493.717" />
+      <point x="407.0" y="487.5" />
+      <point x="204.842" y="487.5" />
+      <point x="204.842" y="-31.070999999999998" />
+      <point x="2036.3670000000002" y="-31.070999999999998" />
+      <point x="-3.7189176782703726E-4" y="-31.500376740242558" />
+    </edge>
+    <edge source="com.Front.service.ServiceExceptions.PasswordHashingException" target="com.Front.service.ServiceExceptions.ServiceException" relationship="GENERALIZATION">
+      <point x="-102.67150579895736" y="-31.500003798988416" />
+      <point x="806.0" y="190.0" />
+      <point x="534.583" y="190.0" />
+      <point x="534.583" y="134.0" />
+      <point x="1151.5" y="134.0" />
+      <point x="-50.99224363790995" y="43.50014002831708" />
+    </edge>
+    <edge source="com.Front.service.ServiceExceptions.TicketNotFoundException" target="com.Front.service.ServiceExceptions" relationship="INNER_CLASS">
+      <point x="4.2303266525323124E-4" y="-31.500088461927305" />
+      <point x="564.583" y="155.0" />
+      <point x="797.208" y="155.0" />
+      <point x="-3.494254364113658E-4" y="31.49967659465728" />
+    </edge>
+    <edge source="com.Front.ui.UiExceptions.InvalidInputException" target="com.Front.ui.UiExceptions.UiException" relationship="GENERALIZATION">
+      <point x="2.99393119519209E-4" y="31.49960967540619" />
+      <point x="492.082" y="2049.38" />
+      <point x="927.0" y="2049.38" />
+      <point x="927.0" y="1949.0" />
+      <point x="666.425" y="1949.0" />
+      <point x="666.425" y="1776.353" />
+      <point x="86.49989383117793" y="-14.999534899639457" />
+    </edge>
+    <edge source="com.Front.ui.UiExceptions.NotLoggedInException" target="com.Front.ui.UiExceptions.UiException" relationship="GENERALIZATION">
+      <point x="4.996119625957363E-4" y="31.499994687785602" />
+      <point x="1081.052" y="1949.0" />
+      <point x="666.425" y="1949.0" />
+      <point x="666.425" y="1776.353" />
+      <point x="86.49989383117793" y="-14.999534899639457" />
+    </edge>
+    <edge source="com.Front.ui.ConsoleMenu.Visible" target="com.Front.ui.ConsoleMenu" relationship="INNER_CLASS">
+      <point x="93.49967039844887" y="-1.605463787655026E-4" />
+      <point x="3472.0" y="1654.239" />
+      <point x="3472.0" y="1504.0" />
+      <point x="-215.49976509905127" y="103.08291326930407" />
+    </edge>
+    <edge source="com.Front.service.ServiceExceptions.TicketNotFoundException" target="com.Front.service.ServiceExceptions.ServiceException" relationship="GENERALIZATION">
+      <point x="-14.999576967334747" y="-31.500088461927305" />
+      <point x="549.583" y="190.0" />
+      <point x="534.583" y="190.0" />
+      <point x="534.583" y="134.0" />
+      <point x="1151.5" y="134.0" />
+      <point x="-50.99224363790995" y="43.50014002831708" />
+    </edge>
+    <edge source="com.Front.service.ServiceExceptions.PasswordHashingException" target="com.Front.service.ServiceExceptions" relationship="INNER_CLASS">
+      <point x="4.942010426702836E-4" y="31.499996201011584" />
+      <point x="908.672" y="324.0" />
+      <point x="741.172" y="324.0" />
+      <point x="741.172" y="155.0" />
+      <point x="797.208" y="155.0" />
+      <point x="-3.494254364113658E-4" y="31.49967659465728" />
+    </edge>
+    <edge source="com.Backend.Terminal.Gate" target="com.Backend.Terminal" relationship="INNER_CLASS">
+      <point x="-27.98624015491714" y="57.0" />
+      <point x="0.0" y="-31.5" />
+    </edge>
+    <edge source="com.Backend.Flight" target="com.Backend.Flight.FlightStatus" relationship="TO_ONE">
+      <point x="117.49999999999989" y="-226.50049225461157" />
+      <point x="1524.955" y="1040.067" />
+      <point x="-14.999998690462462" y="57.0" />
+    </edge>
+    <edge source="com.Front.service.BookingServiceTest" target="com.Front.service.BookingService" relationship="TO_ONE">
+      <point x="4.235167800743511E-4" y="93.00018992294054" />
+      <point x="1382.249" y="1661.406" />
+      <point x="1923.0" y="1661.406" />
+      <point x="1923.0" y="1207.054" />
+      <point x="1805.386" y="1207.054" />
+      <point x="2.704547616758646E-4" y="57.00013834560241" />
+    </edge>
+    <edge source="com.Front.web.ApiHandler.HttpError" target="com.Front.web.ApiHandler" relationship="INNER_CLASS">
+      <point x="3.9625463619108814" y="-31.499885593033014" />
+      <point x="2401.613" y="1734.097" />
+      <point x="2484.0" y="1734.097" />
+      <point x="2484.0" y="1392.71" />
+      <point x="220.49972505670166" y="4.445089298314997E-4" />
+    </edge>
+    <edge source="com.Backend.Airplane.Seat" target="com.Backend.Airplane.Seat.TravelClass" relationship="TO_ONE">
+      <point x="-43.23997274532758" y="-70.5" />
+      <point x="-15.00018321999596" y="57.0" />
+    </edge>
+    <edge source="com.Front.ui.UiExceptions.InputClosedException" target="com.Front.ui.UiExceptions" relationship="INNER_CLASS">
+      <point x="-110.99985039520516" y="2.705285992306017E-4" />
+      <point x="648.0" y="2000.38" />
+      <point x="648.0" y="1884.615" />
+      <point x="410.734" y="1884.615" />
+      <point x="410.734" y="1603.244" />
+      <point x="77.00006127776567" y="-2.2344645890370884E-4" />
+    </edge>
+    <edge source="com.Front.web.ApiHandler" target="com.Front.service.CheckInService" relationship="TO_ONE">
+      <point x="220.49972505670166" y="-252.7095554910702" />
+      <point x="2493.593" y="1140.0" />
+      <point x="2493.593" y="1362.0" />
+      <point x="2508.593" y="1362.0" />
+      <point x="2508.593" y="991.648" />
+      <point x="126.99971438177363" y="-3.9192205179006123E-4" />
+    </edge>
+    <edge source="com.Front.web.DepositApiTest" target="com.Front.web.WebTestBase" relationship="GENERALIZATION">
+      <point x="-1.411187167832395E-4" y="-81.00048721045914" />
+      <point x="1294.211" y="2193.0" />
+      <point x="1503.0" y="2193.0" />
+      <point x="1503.0" y="2026.0430000000001" />
+      <point x="-155.49953426544675" y="2.544516273701447E-4" />
+    </edge>
+    <edge source="com.Backend.Airplane.Seat" target="com.Backend.Airplane" relationship="INNER_CLASS">
+      <point x="15.000027254672432" y="70.5" />
+      <point x="2044.656" y="963.0" />
+      <point x="1233.746" y="963.0" />
+      <point x="14.999663517102817" y="106.5" />
+    </edge>
+    <edge source="com.Front.model.Passenger" target="com.Front.model.Ticket" relationship="TO_MANY">
+      <point x="-67.46749432850447" y="-192.0" />
+      <point x="0.0" y="105.0" />
+    </edge>
+    <edge source="com.Front.ui.ConsoleMenu" target="com.Front.ui.ConsoleMenu.Item" relationship="TO_MANY">
+      <point x="0.0" y="-189.0" />
+      <point x="3744.8167650990513" y="986.8473701006286" />
+      <point x="118.5" y="36.097794892470574" />
+    </edge>
+    <edge source="com.Backend.AdminPanel" target="com.Front.ui.InputReader" relationship="TO_ONE">
+      <point x="171.49981386744685" y="-287.32404219555883" />
+      <point x="3506.0" y="1853.5" />
+      <point x="3506.0" y="1194.417" />
+      <point x="3553.317" y="1194.417" />
+      <point x="7.633154382347129E-5" y="104.99962989937137" />
+    </edge>
+    <edge source="com.Backend.Location" target="com.Backend.Location.GeoPoint" relationship="TO_ONE">
+      <point x="-56.61823149334248" y="-31.5" />
+      <point x="0.0" y="69.0" />
+    </edge>
+    <edge source="com.Front.ui.ConsoleMenu" target="com.Front.service.AirportGateway" relationship="TO_ONE">
+      <point x="-215.49976509905127" y="-8.673069601172756E-5" />
+      <point x="2628.593" y="1400.917" />
+      <point x="2628.593" y="1683.21" />
+      <point x="1985.0" y="1683.21" />
+      <point x="1985.0" y="1094.565" />
+      <point x="2432.684" y="1094.565" />
+      <point x="2432.684" y="688.596" />
+      <point x="-184.99956699105724" y="8.76864176007075E-5" />
+    </edge>
+    <edge source="com.Backend.Airport" target="com.Backend.Flight" relationship="TO_MANY">
+      <point x="-133.00041902801104" y="3.978006634497433E-5" />
+      <point x="1881.0" y="2065.976" />
+      <point x="1881.0" y="1300.0" />
+      <point x="1382.249" y="1300.0" />
+      <point x="1382.249" y="1319.5" />
+      <point x="117.50006458082123" y="52.93250774538842" />
+    </edge>
+    <edge source="com.Front.model.ModelExceptions.InvalidAmountException" target="com.Front.model.ModelExceptions" relationship="INNER_CLASS">
+      <point x="-123.99979613392065" y="2.9937022691228776E-4" />
+      <point x="407.0" y="719.757" />
+      <point x="407.0" y="487.5" />
+      <point x="204.842" y="487.5" />
+      <point x="204.842" y="-31.070999999999998" />
+      <point x="2036.3670000000002" y="-31.070999999999998" />
+      <point x="-3.7189176782703726E-4" y="-31.500376740242558" />
+    </edge>
+    <edge source="com.Backend.AdminPanel" target="com.Backend.AirportRegistry" relationship="TO_ONE">
+      <point x="-171.50018613255315" y="-4.219555876261438E-5" />
+      <point x="2336.279" y="2140.824" />
+      <point x="2336.279" y="2515.0" />
+      <point x="2165.279" y="2515.0" />
+      <point x="-4.266971427568933E-4" y="131.99971233837414" />
+    </edge>
+    <edge source="com.Front.ui.ConsoleMenu.Item" target="com.Front.ui.ConsoleMenu" relationship="INNER_CLASS">
+      <point x="16.476584244903734" y="69.00042479184197" />
+      <point x="3228.579" y="1332.267" />
+      <point x="3472.0" y="1332.267" />
+      <point x="3472.0" y="1504.0" />
+      <point x="-215.49976509905127" y="103.08291326930407" />
+    </edge>
+    <edge source="com.Backend.Airport.Runway" target="com.Backend.Airport" relationship="INNER_CLASS">
+      <point x="0.0" y="108.0" />
+      <point x="1746.960937860755" y="1875.7320053122144" />
+      <point x="1520.293732535636" y="1875.7320053122144" />
+      <point x="1520.293732535636" y="2171.9759602199338" />
+      <point x="1983.779" y="2171.9759602199338" />
+      <point x="-122.723419028011" y="93.0" />
+    </edge>
+    <edge source="com.Front.ui.ConsoleMenu" target="com.Front.ui.InputReader" relationship="TO_ONE">
+      <point x="-215.49976509905127" y="25.49991326930399" />
+      <point x="3506.0" y="1426.417" />
+      <point x="3506.0" y="1194.417" />
+      <point x="3553.317" y="1194.417" />
+      <point x="7.633154382347129E-5" y="104.99962989937137" />
+    </edge>
+    <edge source="com.Front.service.ServiceExceptions.UsernameTakenException" target="com.Front.service.ServiceExceptions.ServiceException" relationship="GENERALIZATION">
+      <point x="-1.9924542425542313E-4" y="-31.500400103867463" />
+      <point x="1741.067" y="134.0" />
+      <point x="1151.5" y="134.0" />
+      <point x="-50.99224363790995" y="43.50014002831708" />
+    </edge>
+    <edge source="com.Backend.Airport.Runway" target="com.Backend.Flight" relationship="TO_ONE">
+      <point x="109.00006213924507" y="3.342695138144336E-4" />
+      <point x="1881.0" y="1535.906" />
+      <point x="1881.0" y="1300.0" />
+      <point x="1382.249" y="1300.0" />
+      <point x="1382.249" y="1319.5" />
+      <point x="117.50006458082123" y="52.93250774538842" />
+    </edge>
+    <edge source="com.Front.model.Passenger" target="com.Backend.PassengerId" relationship="TO_ONE">
+      <point x="-118.0003513842239" y="2.1641602211275313E-4" />
+      <point x="3033.079" y="628.098" />
+      <point x="3033.079" y="437.0" />
+      <point x="2950.646" y="437.0" />
+      <point x="-38.08754346277465" y="56.999556464632946" />
+    </edge>
+    <edge source="com.Backend.AdminPanel.AirportData" target="com.Backend.AdminPanel" relationship="INNER_CLASS">
+      <point x="-1.4845135410723742E-4" y="117.00016897912383" />
+      <point x="3044.734" y="2835.0" />
+      <point x="2821.234" y="2835.0" />
+      <point x="2821.234" y="2543.0" />
+      <point x="3037.09" y="2543.0" />
+      <point x="-1.86132553153584E-4" y="368.99995780444124" />
+    </edge>
+    <edge source="com.Backend.AdminPanel.RunwayData" target="com.Backend.AdminPanel" relationship="INNER_CLASS">
+      <point x="-3.6198547331878217E-4" y="-56.99988029341239" />
+      <point x="3407.856" y="2543.0" />
+      <point x="3037.09" y="2543.0" />
+      <point x="-1.86132553153584E-4" y="368.99995780444124" />
+    </edge>
+    <edge source="com.Backend.BackendAirportGateway" target="com.Front.service.AirportGateway" relationship="REALIZATION">
+      <point x="0.0" y="141.0" />
+      <point x="2579.1830750731197" y="3049.1179531992425" />
+      <point x="3977.8167650990513" y="3049.1179531992425" />
+      <point x="3977.8167650990513" y="-46.071" />
+      <point x="2743.240566991057" y="-46.071" />
+      <point x="0.0" y="-115.5" />
+    </edge>
+    <edge source="com.Front.service.ServiceExceptions.InvalidRegistrationException" target="com.Front.service.ServiceExceptions" relationship="INNER_CLASS">
+      <point x="-4.82292634615078E-4" y="-31.500018991588746" />
+      <point x="1395.964" y="155.0" />
+      <point x="797.208" y="155.0" />
+      <point x="-3.494254364113658E-4" y="31.49967659465728" />
+    </edge>
+    <edge source="com.Backend.Flight.Builder" target="com.Backend.Terminal" relationship="TO_ONE">
+      <point x="4.895909715022299" y="116.99977611672466" />
+      <point x="648.0" y="1739.399" />
+      <point x="1117.578" y="1739.399" />
+      <point x="1117.578" y="1831.0" />
+      <point x="1579.249" y="1831.0" />
+      <point x="1579.249" y="914.565" />
+      <point x="2308.184" y="914.565" />
+      <point x="-4.04840892770153E-4" y="31.500063575708168" />
+    </edge>
+    <edge source="com.Backend.Airplane.Seat" target="com.Backend.Airplane.Seat.SeatType" relationship="TO_ONE">
+      <point x="-137.0" y="0.0" />
+      <point x="1860.5671992454243" y="625.8261010827752" />
+      <point x="1860.5671992454243" y="324.356" />
+      <point x="-102.5" y="15.444562448225838" />
+    </edge>
+    <edge source="com.Backend.Flight.Builder" target="com.Backend.Location" relationship="TO_ONE">
+      <point x="165.99990971502234" y="-2.2388327533917618E-4" />
+      <point x="840.0" y="1580.383" />
+      <point x="840.0" y="934.458" />
+      <point x="877.26" y="934.458" />
+      <point x="-3.199429829692235E-5" y="31.499551529495534" />
+    </edge>
+    <edge source="com.Front.ui.Session" target="com.Front.model.Passenger" relationship="TO_ONE">
+      <point x="-91.50009143011357" y="-3.059971219789759" />
+      <point x="3033.079" y="1160.267" />
+      <point x="3033.079" y="643.098" />
+      <point x="-118.0003513842239" y="15.000216416022113" />
+    </edge>
+    <edge source="com.Front.ui.ConsoleMenu" target="com.Front.ui.Session" relationship="TO_ONE">
+      <point x="-215.5" y="-181.5" />
+      <point x="91.5" y="56.09011551090612" />
+    </edge>
+    <edge source="com.Backend.Terminal.Gate" target="com.Backend.PassengerId" relationship="TO_MANY">
+      <point x="3.550041897142364E-4" y="-57.00006064616974" />
+      <point x="2336.171" y="437.0" />
+      <point x="2950.646" y="437.0" />
+      <point x="-38.08754346277465" y="56.999556464632946" />
+    </edge>
+    <edge source="com.Front.service.ServiceExceptions.ServiceException" target="com.Front.service.ServiceExceptions" relationship="INNER_CLASS">
+      <point x="-2.4363790998904733E-4" y="43.50014002831708" />
+      <point x="1202.492" y="155.0" />
+      <point x="797.208" y="155.0" />
+      <point x="-3.494254364113658E-4" y="31.49967659465728" />
+    </edge>
+    <edge source="com.Front.web.AccountApiTest" target="com.Front.web.WebTestBase" relationship="GENERALIZATION">
+      <point x="203.00038705363096" y="16.384811635076403" />
+      <point x="1141.211" y="2247.57" />
+      <point x="1141.211" y="2193.0" />
+      <point x="1503.0" y="2193.0" />
+      <point x="1503.0" y="2026.0430000000001" />
+      <point x="-155.49953426544675" y="2.544516273701447E-4" />
+    </edge>
+    <edge source="com.Front.ui.ConsoleMenu" target="com.Front.service.BookingService" relationship="TO_ONE">
+      <point x="-215.49976509905127" y="10.499913269303988" />
+      <point x="2681.093" y="1411.417" />
+      <point x="2681.093" y="1693.71" />
+      <point x="1923.0" y="1693.71" />
+      <point x="1923.0" y="1207.054" />
+      <point x="1805.386" y="1207.054" />
+      <point x="2.704547616758646E-4" y="57.00013834560241" />
+    </edge>
+    <edge source="com.Backend.Flight.Builder" target="com.Backend.Flight" relationship="INNER_CLASS">
+      <point x="84.3959097150223" y="-117.00022388327534" />
+      <point x="727.5" y="981.0" />
+      <point x="971.888" y="981.0" />
+      <point x="-14.999935419178655" y="-264.0004922546116" />
+    </edge>
+    <edge source="com.Backend.AdminPanel.AirplaneData" target="com.Backend.AdminPanel" relationship="INNER_CLASS">
+      <point x="-2.896812607104948E-4" y="-80.99995319924255" />
+      <point x="2836.277" y="2835.0" />
+      <point x="2821.234" y="2835.0" />
+      <point x="2821.234" y="2543.0" />
+      <point x="3037.09" y="2543.0" />
+      <point x="-1.86132553153584E-4" y="368.99995780444124" />
+    </edge>
+    <edge source="com.Backend.Terminal" target="com.Backend.Terminal.Gate" relationship="TO_MANY">
+      <point x="27.98624015491714" y="-31.5" />
+      <point x="0.0" y="57.0" />
+    </edge>
+    <edge source="com.Backend.AdminPanel.FlightData" target="com.Backend.AdminPanel" relationship="INNER_CLASS">
+      <point x="-1.611754291843681E-4" y="140.9998943176697" />
+      <point x="3750.436" y="2835.0" />
+      <point x="2821.234" y="2835.0" />
+      <point x="2821.234" y="2543.0" />
+      <point x="3037.09" y="2543.0" />
+      <point x="-1.86132553153584E-4" y="368.99995780444124" />
+    </edge>
+    <edge source="com.Front.service.CheckInService" target="com.Front.service.AirportGateway" relationship="TO_ONE">
+      <point x="-127.00028561822637" y="-3.9192205179006123E-4" />
+      <point x="1985.0" y="991.648" />
+      <point x="1985.0" y="1094.565" />
+      <point x="2432.684" y="1094.565" />
+      <point x="2432.684" y="688.596" />
+      <point x="-184.99956699105724" y="8.76864176007075E-5" />
+    </edge>
+    <edge source="com.Backend.BackendAirportGateway" target="com.Backend.AirportRegistry" relationship="TO_ONE">
+      <point x="-199.50007507311966" y="-4.865952901127457E-4" />
+      <point x="2324.0" y="2537.917" />
+      <point x="2324.0" y="2515.0" />
+      <point x="2165.279" y="2515.0" />
+      <point x="-4.266971427568933E-4" y="131.99971233837414" />
+    </edge>
+    <edge source="com.Front.web.ApiHandler.Route" target="com.Front.web.ApiHandler" relationship="INNER_CLASS">
+      <point x="97.49986234283256" y="2.2157044327286712E-4" />
+      <point x="1609.249" y="1183.054" />
+      <point x="1609.249" y="1708.71" />
+      <point x="2484.0" y="1708.71" />
+      <point x="2484.0" y="1392.71" />
+      <point x="220.49972505670166" y="4.445089298314997E-4" />
+    </edge>
+    <edge source="com.Front.model.ModelExceptions.InsufficientFundsException" target="com.Front.model.ModelExceptions.ModelException" relationship="GENERALIZATION">
+      <point x="12.41751992968534" y="31.5003242812561" />
+      <point x="1657.455" y="706.0" />
+      <point x="979.2" y="706.0" />
+      <point x="979.2" y="444.717" />
+      <point x="538.262" y="444.717" />
+      <point x="1.1993756470474182E-4" y="-31.49971648640087" />
+    </edge>
+  </edges>
+  <RemovedNodes />
+  <RemovedEdges />
+  <settings layout="Hierarchic Compact" zoom="0.20369481765834932" showDependencies="true" x="1914.0" y="1511.5" />
+  <SelectedNodes />
+  <Categories>
+    <Category>Constructors</Category>
+    <Category>Fields</Category>
+    <Category>Inner Classes</Category>
+    <Category>Methods</Category>
+    <Category>Properties</Category>
+  </Categories>
+  <SCOPE>All</SCOPE>
+  <VISIBILITY>private</VISIBILITY>
+</Diagram>
+
