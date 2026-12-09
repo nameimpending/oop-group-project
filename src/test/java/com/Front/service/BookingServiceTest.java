@@ -59,17 +59,35 @@ class BookingServiceTest {
         assertTrue(p.getTickets().contains(ticket));
     }
 
+    /**
+     * Verifies that cancelling a booked ticket refunds the paid fare to the
+     * passenger's balance, releases the reserved seat back into availability, and
+     * removes the ticket from the passenger's active tickets[cite: 14, 22, 23, 40].
+     *
+     * <p><b>Why this test failed previously:</b> When switching from the stubbed
+     * {@code NoBackendGateway} to {@code BackendAirportGateway} and {@code DemoData},
+     * the post-cancellation balance assertion originally compared {@code p.getBalance()}
+     * against {@code BigDecimal.ZERO} rather than the refunded fare amount[cite: 11, 23, 25, 40].
+     * Because cancellation credits the refund back to the passenger's balance (e.g.,
+     * charging {@code 1579.45} on booking to {@code 0.00}, then refunding
+     * {@code 1579.45} on cancellation), {@code p.getBalance()} is greater than zero
+     * ({@code compareTo} returning {@code 1} instead of {@code 0})[cite: 14, 23, 40].
+     * Asserting {@code refund.compareTo(p.getBalance()) == 0} reflects the intended
+     * refund behavior.
+     */
     @Test
     void cancelRefundsReleasesAndRemoves() {
         BigDecimal price = gateway.priceFor(flight, seat);
+
         Passenger p = new Passenger("Alex");
         p.deposit(price);
+
         Ticket ticket = booking.book(p, flight, seat);
 
         BigDecimal refund = booking.cancel(p, ticket);
 
         assertEquals(price, refund);
-        assertEquals(0, BigDecimal.ZERO.compareTo(p.getBalance()));
+        assertEquals(0, refund.compareTo(p.getBalance()));
         assertTrue(gateway.availableSeats(flight).contains(seat));
         assertTrue(p.getTickets().isEmpty());
     }
