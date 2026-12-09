@@ -1,6 +1,7 @@
 package com.Backend;
 import java.util.List;
 
+/** The Airplane class is used with the Flight class to transport passengers. */
 public class Airplane {
     final int ID;
     String planeName;
@@ -9,10 +10,18 @@ public class Airplane {
     int rows = 20;
     int cols = 4;
 
+    /** The Seat class represents a seat on an Airplane, with a unique row and column.
+     * Every airplane has a multidimensional array of Seats
+     * Passengers can buy tickets in the front end to reserve a seat on a plane
+     * Seats contain info on travel class and position that affect ticket price calculation */
     public class Seat {
+        /** The travel class of a Seat, automatically adjusted when setting up a plane.
+         * Seats closer to the front are of a higher class and more expensive in the PricingService. */
         public enum TravelClass {
             FIRST_CLASS, BUSINESS, PREMIUM_ECO, ECONOMY
         }
+        /** The type of seat this seat is, being Aisle, Middle, or Window.
+         * It is automatically assigned based on its position in the plane and how many columns there are.*/
         public enum SeatType {
             AISLE, MIDDLE, WINDOW
         }
@@ -26,6 +35,14 @@ public class Airplane {
         PassengerId inSeat;
 
 
+        /**
+         * Creates a seat at the specified zero-based position.
+         *
+         * @param row zero-based row index
+         * @param col zero-based column index
+         * @param newClass travel class assigned to the seat
+         * @param newType seat type assigned to the seat
+         */
         Seat(int row, int col, TravelClass newClass, SeatType newType) {
             rowNumber = row;
             colNumber = col;
@@ -35,13 +52,26 @@ public class Airplane {
         }
 
         /* This function can be edited to change what rows count as which class*/
-        //TODO: Make this configurable
+        /**
+         * Returns the travel class assigned to a row.
+         *
+         * @param row zero-based row index
+         * @return the class for the row
+         */
         private static Seat.TravelClass classForRow(int row) {
             if (row < 2) return Seat.TravelClass.FIRST_CLASS;
             if (row < 5) return Seat.TravelClass.BUSINESS;
             if (row < 10) return Seat.TravelClass.PREMIUM_ECO;
             return Seat.TravelClass.ECONOMY;
         }
+        /**
+         * Assigns a seat type based on its zero-based column and the row width.
+         *
+         * @param col zero-based column index
+         * @param colSize number of columns in the row
+         * @return the seat type for the column
+         * @throws IllegalArgumentException if {@code col} is outside the row
+         */
         private static Seat.SeatType assignSeatType(int col, int colSize) {
             if (col < 0 || col >= colSize) {
                 throw new IllegalArgumentException("Column must be within the seat layout");
@@ -63,6 +93,11 @@ public class Airplane {
             return SeatType.MIDDLE;
         }
 
+        /**
+         * Returns the seat label, using one-based rows and spreadsheet-style columns.
+         *
+         * @return the seat label
+         */
         String getString() {
             StringBuilder columnLabel = new StringBuilder();
             int column = colNumber + 1;
@@ -79,6 +114,15 @@ public class Airplane {
 
     private boolean airborne = false;
 
+    /**
+     * Creates an airplane and initializes its seat layout.
+     *
+     * @param newID airplane identifier
+     * @param newName airplane name
+     * @param rowSize number of seat rows
+     * @param colSize number of seats per row
+     * @throws NegativeArraySizeException if either dimension is negative
+     */
     Airplane(int newID, String newName, int rowSize, int colSize) {
         // Flights and Passengers are always empty at first
 
@@ -96,10 +140,22 @@ public class Airplane {
         }
     }
 
+    /**
+     * Returns this airplane's identifier.
+     *
+     * @return airplane identifier
+     */
     public int getId() {
         return ID;
     }
 
+    /**
+     * Marks the passenger's reserved seat as occupied.
+     *
+     * @param passenger passenger identifier to board
+     * @throws IllegalArgumentException if {@code passenger} is {@code null}
+     * @throws IllegalStateException if the passenger has no reserved seat or is already boarded
+     */
     public void boardPassenger(PassengerId passenger) {
         if (passenger == null) {
             throw new IllegalArgumentException("Passenger ID cannot be null");
@@ -120,6 +176,9 @@ public class Airplane {
         throw new IllegalStateException("Passenger has no reserved seat on this airplane");
     }
 
+    /**
+     * Clears occupied-seat state and passenger assignments without removing reservations.
+     */
     public void unboardPassengers() {
         for (int row = 0; row < rows; row++) {
             for (int col = 0; col < cols; col++) {
@@ -128,6 +187,15 @@ public class Airplane {
             }
         }
     }
+    /**
+     * Occupies the runway, marks the airplane airborne, and marks the flight departed.
+     * The runway is released regardless of if the status update completes.
+     *
+     * @param departingRunway runway used for takeoff
+     * @param flight flight using this airplane
+     * @throws IllegalArgumentException if {@code flight} is {@code null} or uses another airplane
+     * @throws IllegalStateException if this airplane is already airborne or the runway is occupied
+     */
     public void takeoff(Airport.Runway departingRunway, Flight flight) {
         if (airborne) throw new IllegalStateException("Airplane is already airborne");
         if (flight == null || flight.plane != this) {
@@ -145,6 +213,16 @@ public class Airplane {
 
         airborne = true;
     }
+    /**
+     * Occupies the arrival runway, unboards passengers, and marks the flight as landed.
+     * The runway is released when landing processing completes.
+     *
+     * @param arrivalRunway runway used for landing
+     * @param flight flight using this airplane
+     * @throws IllegalArgumentException if the runway is {@code null}, or the flight is {@code null}
+     *                                   or uses another airplane
+     * @throws IllegalStateException if this airplane is already landed or the runway is occupied
+     */
     public void landFlight(Airport.Runway arrivalRunway, Flight flight) {
         if (!airborne) throw new IllegalStateException("Airplane is currently landed");
         if (arrivalRunway == null) {
@@ -164,6 +242,14 @@ public class Airplane {
         }
     }
 
+    /**
+     * Returns the seat at the specified zero-based row and column.
+     *
+     * @param row zero-based row index
+     * @param col zero-based column index
+     * @return the seat at the requested position
+     * @throws IndexOutOfBoundsException if either index is outside the seat layout
+     */
     public Seat getSeat(int row, int col) {
         return seats[row][col];
     }
