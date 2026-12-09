@@ -3,12 +3,6 @@ package com.Backend;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
-
-
-//temp file delete it whenever
-
-
-
 public final class DemoData {
     private DemoData() {}
 
@@ -64,8 +58,7 @@ public final class DemoData {
         for (int t = 1; t <= terminalCount; t++) {
             airport.addTerminal(new Terminal(t, gatesPerTerminal));
         }
-        Airport.Runway runway = airport.new Runway(1, 3000f);
-        airport.addRunway(runway);
+        airport.addRunway(airport.new Runway(1, 3000f));
         return airport;
     }
 
