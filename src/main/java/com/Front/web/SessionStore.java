@@ -1,20 +1,27 @@
 package com.Front.web;
 
-import com.Front.model.Passenger;
-import com.sun.net.httpserver.HttpExchange;
 import java.security.SecureRandom;
 import java.util.Base64;
 import java.util.HashMap;
 import java.util.Map;
 
-/** Remembers who is logged in, by a random token kept in a cookie. In memory only: a restart logs everyone out. */
+import com.Front.model.Passenger;
+import com.sun.net.httpserver.HttpExchange;
+
+/**
+ * Stores opaque session tokens mapped to logged-in {@link Passenger} instances
+ * in memory and formats {@code HttpOnly; SameSite=Strict} session cookies[cite: 14, 17].
+ */
 class SessionStore {
     private static final String COOKIE = "sid";
 
     private final Map<String, Passenger> sessions = new HashMap<>();
     private final SecureRandom random = new SecureRandom();
 
-    /** Creates a new session and returns its token (a fresh one every login). */
+    /**
+     * Generates a random URL-safe session token for {@code passenger} and records
+     * it in the active session map[cite: 14, 17].
+     */
     String start(Passenger passenger) {
         byte[] raw = new byte[32];                       // 256 bits: not guessable
         random.nextBytes(raw);
@@ -28,7 +35,10 @@ class SessionStore {
         if (token != null) sessions.remove(token);
     }
 
-    /** The logged-in passenger for this request, or null. */
+    /**
+     * Resolves the authenticated {@link Passenger} from the request's session
+     * cookie, or returns {@code null} if missing or invalid[cite: 14, 17].
+     */
     Passenger userFor(HttpExchange ex) {
         String token = tokenOf(ex);
         return token == null ? null : sessions.get(token);

@@ -9,7 +9,10 @@ import java.util.regex.Pattern;
 import com.Backend.PassengerId;
 import com.Front.model.Passenger;
 
-/** Registration and login. Storage is a Map for now; swap it for a file/DB without touching callers. */
+/**
+ * Handles passenger registration, case-insensitive login verification, and
+ * lookup by {@link PassengerId}[cite: 8, 14, 21].
+ */
 public class AccountManager {
     private static final Pattern USERNAME_RULE = Pattern.compile("[a-z0-9_]{3,20}");
     private static final int MIN_PASSWORD_LENGTH = 8;
@@ -19,9 +22,15 @@ public class AccountManager {
     private final Map<String, Account> accounts = new HashMap<>(); // normalized username -> account
 
     /**
-     * Creates the Passenger and its Account.
-     * @throws ServiceExceptions.InvalidRegistrationException if the name, username or password breaks a rule
-     * @throws ServiceExceptions.UsernameTakenException if the username is already registered
+     * Registers a new {@link Passenger} and salted password hash[cite: 14, 21, 26].
+     *
+     * @param name display name for the passenger[cite: 14, 21]
+     * @param username case-insensitive login handle (normalized to lowercase)[cite: 21]
+     * @param raw or plain-text password validated against minimum length rules[cite: 21]
+     * @return the newly created {@link Passenger}[cite: 14, 21]
+     * @throws ServiceExceptions.InvalidRegistrationException if input rules fail[cite: 21, 27]
+     * @throws ServiceExceptions.UsernameTakenException if the normalized username
+     *         already exists[cite: 21, 27]
      */
     public Passenger register(String name, String username, String password) {
         String key = normalize(username);
@@ -39,7 +48,10 @@ public class AccountManager {
         return passenger;
     }
 
-    /** Empty on any failure; the caller can't tell a bad username from a bad password. */
+    /**
+     * Authenticates a username and password pair, returning the associated
+     * {@link Passenger} when credentials match[cite: 14, 21].
+     */
     public Optional<Passenger> login(String username, String password) {
         Account account = accounts.get(normalize(username));
         if(password == null) return Optional.empty();

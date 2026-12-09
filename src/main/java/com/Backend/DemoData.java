@@ -3,7 +3,6 @@ package com.Backend;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
-/** This is a temporary file used for testing purposes if a JSON file is not able to be loaded. */
 public final class DemoData {
     /**
      * Prevents construction of this utility class.
@@ -81,8 +80,7 @@ public final class DemoData {
         for (int t = 1; t <= terminalCount; t++) {
             airport.addTerminal(new Terminal(t, gatesPerTerminal));
         }
-        Airport.Runway runway = new Airport.Runway(1, 3000f);
-        airport.addRunway(runway);
+        airport.addRunway(airport.new Runway(1, 3000f));
         return airport;
     }
 

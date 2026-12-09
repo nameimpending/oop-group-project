@@ -1,16 +1,14 @@
 package com.Backend;
 
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-
-import java.math.BigDecimal;
-import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.util.List;
-
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -173,7 +171,15 @@ class BackendAirportGatewayTest {
 
     @Test
     void priceForAppliesTheMultiplierForEachSeatClass() {
-        Flight flight = flight("New York", "Boston", LocalDate.of(2026, 12, 6), 4);
+        Airplane plane = new Airplane(1, "Test Plane", 1, 4);
+        Location samePlace = new Location("Test City", 0, 0);
+        Flight flight = new Flight.Builder()
+                .plane(plane)
+                .route(samePlace, samePlace)
+                .times(LocalDate.of(2026, 12, 6).atTime(9, 0), LocalDate.of(2026, 12, 6).atTime(11, 0))
+                .flightNumber(123)
+                .build();
+
         Airplane.Seat.TravelClass[] seatClasses = Airplane.Seat.TravelClass.values();
         BigDecimal[] expectedFares = {
                 new BigDecimal("300.00"),
@@ -185,6 +191,7 @@ class BackendAirportGatewayTest {
         for (int i = 0; i < seatClasses.length; i++) {
             Airplane.Seat seat = flight.plane.getSeat(0, i);
             seat.seatClass = seatClasses[i];
+            seat.seatType = Airplane.Seat.SeatType.MIDDLE;
             assertEquals(expectedFares[i], gateway.priceFor(flight, seat));
         }
     }
