@@ -136,7 +136,7 @@ class BackendAirportGatewayTest {
         seat.inSeat = passenger;
 
         Airport airport = new Airport("Test Airport", "TST", new Location("Test City", 0, 0));
-        Airport.Runway runway = airport.new Runway(1, 1000);
+        Airport.Runway runway = new Airport.Runway(1, 1000);
         airport.addRunway(runway);
         airplane.takeoff(runway, flight);
 
@@ -153,7 +153,7 @@ class BackendAirportGatewayTest {
         Flight occupyingFlight = flight("New York", "Boston", LocalDate.of(2026, 12, 6), 1);
         Flight otherFlight = flight("New York", "Boston", LocalDate.of(2026, 12, 7), 1);
         Airport airport = new Airport("Test Airport", "TST", new Location("Test City", 0, 0));
-        Airport.Runway runway = airport.new Runway(1, 1000);
+        Airport.Runway runway = new Airport.Runway(1, 1000);
         airport.addRunway(runway);
 
         runway.occupyRunway(occupyingFlight);
